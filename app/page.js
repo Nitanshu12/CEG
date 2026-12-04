@@ -52,8 +52,8 @@ export default async function HomePage() {
         <div className="container hero__inner">
           <div>
             <hr className="hero__rule" aria-hidden="true" />
-            <h1>{about.whoWeAre.title}</h1>
-            <p className="lead">An independent policy think tank linking sector research with India&apos;s economic strategy.</p>
+            <h1>{site.tagline}</h1>
+            <p className="lead">An independent policy think tank committed to advancing India&apos;s national interest.</p>
             <div className="actions">
               <Link className="btn btn--primary" href="/research">
                 Explore our research
@@ -64,15 +64,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <aside className="hero__sheet" aria-label="Featured publication and next event">
-            <div className="hero__sheet-item">
-              <h2 className="row-title">
-                <Link href={`/publications/${featured.slug}`}>{featured.title}</Link>
-              </h2>
-              <PublicationMeta publication={featured} typeLabel={typeLabel(featured.type)} />
-              <p>{featured.summary}</p>
-            </div>
-
+          <aside className="hero__sheet" aria-label="Next event and featured publication">
             {nextEvent && (
               <div className="hero__sheet-item hero__event">
                 <time className="date-block" dateTime={nextEvent.date}>
@@ -93,12 +85,20 @@ export default async function HomePage() {
               </div>
             )}
 
+            <div className="hero__sheet-item">
+              <h2 className="row-title">
+                <Link href={`/publications/${featured.slug}`}>{featured.title}</Link>
+              </h2>
+              <PublicationMeta publication={featured} typeLabel={typeLabel(featured.type)} />
+              <p>{featured.summary}</p>
+            </div>
+
             <div className="hero__sheet-foot">
-              <Link className="link" href="/publications">
-                All publications
-              </Link>
               <Link className="link" href="/events">
                 All events
+              </Link>
+              <Link className="link" href="/publications">
+                All publications
               </Link>
             </div>
           </aside>
@@ -134,7 +134,7 @@ export default async function HomePage() {
       <section className="band">
         <div className="container">
           <div className="areas-head">
-            <h2>Five sectors, one growth agenda</h2>
+            <h2>Eight research areas, one growth agenda</h2>
             <div>
               <p className="lead">{about.focusAreas.text}</p>
               <Link className="link" href="/research">
@@ -150,7 +150,6 @@ export default async function HomePage() {
                   <div className="area-tile__plate">
                     <h3>{area.title}</h3>
                     <p>{area.summary}</p>
-                    <p className="area-tile__themes">{area.themes.join(", ")}</p>
                   </div>
                 </Link>
               </li>
@@ -163,7 +162,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="container statement-row">
           <blockquote className="statement">
-            <p>Policy conceived in silos cannot serve an economy that is, by its nature, deeply interconnected.</p>
+            <p>We approach these areas together rather than in silos, because the most consequential policy questions cut across sectors.</p>
             <footer>
               From our mission.{" "}
               <Link className="text-link" href="/about#vision-mission">
@@ -173,11 +172,7 @@ export default async function HomePage() {
           </blockquote>
           <div className="statement-row__aside">
             <h3>{about.vision.title}</h3>
-            <ul className="points">
-              {about.vision.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
+            <p>{about.vision.text}</p>
           </div>
         </div>
       </section>
@@ -278,7 +273,7 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="home-people__more">
-              <h3>Fellows and research team</h3>
+              <h3>Visiting Fellows</h3>
               <ul className="chips">
                 {widerTeam.map((person) => (
                   <li key={person.slug}>

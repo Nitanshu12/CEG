@@ -52,4 +52,66 @@ export const images = {
     alt: "A charging cable plugged into an electric car",
     credit: { author: "Ivan Radic", licence: "CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Close-up_of_an_electric_car_charging._Traffic_lights_in_a_blurry_background.jpg" },
   },
+
+  // People. CEG's own photos, so no credit line.
+  // position: which part of the photo stays in view in the square frame.
+  // zoom / zoomOrigin (optional): enlarge the photo around that point.
+  // For a landscape photo the frame is filled top to bottom, so only the
+  // first `position` value (left-right) has an effect; use zoomOrigin's
+  // second value to show more of the top (lower %) or bottom (higher %).
+  akshayNayak: {
+    src: "/images/people/akshay-nayak.jpg",
+    alt: "Portrait of Akshay Nayak",
+    position: "100% 50%",
+    zoom: 1.8,
+    zoomOrigin: "52% 4%", // a landscape photo: move it up or down with this second value
+  },
+  yashowardhanTiwari: {
+    src: "/images/people/yashowardhan-tiwari.jpg",
+    alt: "Portrait of Yashowardhan Tiwari",
+    position: "46% 30%",
+    zoom: 1.3,
+    zoomOrigin: "50% 30%",
+  },
+  puneetMishra: {
+    src: "/images/people/puneet-mishra.jpg",
+    alt: "Portrait of Puneet Mishra",
+    position: "50% 0%",
+  },
+  nipponDash: {
+    src: "/images/people/nippon-dash.jpg",
+    alt: "Portrait of Nippon Dash",
+    position: "50% 50%",
+  },
+  himanshuKumar: {
+    src: "/images/people/himanshu-kumar.jpg",
+    alt: "Portrait of Himanshu Kumar",
+    position: "50% 12%",
+  },
+  shivaniBadgaiyanTiwari: {
+    src: "/images/people/shivani-badgaiyan-tiwari.jpg",
+    alt: "Portrait of Shivani Badgaiyan Tiwari",
+    position: "50% 62%",
+    zoom: 1.5,
+    zoomOrigin: "54% 30%",
+  },
+  kunalRaj: {
+    src: "/images/people/kunal-raj.jpg",
+    alt: "Portrait of Kunal Raj",
+    position: "50% 58%",
+    zoom: 1.5,
+    zoomOrigin: "50% 38%",
+  },
+  pranaySingh: {
+    src: "/images/people/pranay-singh.jpg",
+    alt: "Portrait of Pranay Singh",
+    position: "54% 50%",
+    zoom: 1.25,
+    zoomOrigin: "50% 23%",
+  },
+  nishantSingh: {
+    src: "/images/people/nishant-singh.jpg",
+    alt: "Portrait of Nishant Singh",
+    position: "50% 45%",
+  },
 };

@@ -1,19 +1,19 @@
-// CEG team. Names, roles and bios are from "Changes on CEG website.pdf".
+// CEG team. Names, roles and bios are from "Changes on CEG website.pdf";
+// grouping and the Founder & Chairman title are from "CEG Website.pdf".
 // `photo` is a key from content/images.js; while it is null the page shows
 // the person's initials. `areas` are research-area slugs the person leads
 // or contributes to (used on research pages).
 
 export const peopleGroups = [
   { id: "leadership", title: "Leadership" },
-  { id: "fellows", title: "Fellows" },
-  { id: "research", title: "Research team" },
+  { id: "fellows", title: "Visiting Fellows" },
 ];
 
 export const people = [
   {
     slug: "shaurya-doval",
     name: "Shaurya Doval",
-    role: "Advisor",
+    role: "Founder & Chairman",
     lead: null,
     group: "leadership",
     photo: null,
@@ -25,8 +25,8 @@ export const people = [
     name: "Akshay Nayak",
     role: "Director",
     lead: null,
-    group: "leadership",
-    photo: null,
+    group: "fellows",
+    photo: "akshayNayak",
     areas: [],
     bio: "Dr. Akshay Nayak is a development and environment policy professional with over seven years of experience leading research, advisory and government-facing projects across climate policy, air quality, inland water transport and infrastructure sustainability. He currently leads an environment and sustainability practice, directing impact assessment, GHG emissions auditing and ESG/BRSR compliance for a range of clients, and is a Senior Fellow of the Viksit Bharat Fellowship (2025 Cohort) at Blue Kraft Digital Foundation, where he has published widely on India's Voluntary Carbon Market. He spent over five years at the Centre for Transportation Systems, IIT Roorkee, leading applied research on Inland Water Transport under a World Bank-funded programme, and earlier headed the Buland Uttarakhand project under the Office of Shaurya Doval. He has coordinated multi-institutional training with the World Bank, NEERI and premier IITs on air quality management. He holds a Ph.D. and M.Tech. from IIT Roorkee and a B.Tech. in Civil Engineering.",
   },
@@ -35,9 +35,9 @@ export const people = [
     name: "Yashowardhan Tiwari",
     role: "Deputy Director",
     lead: "Emerging Technology",
-    group: "leadership",
-    photo: null,
-    areas: ["ai-frontier-technology"],
+    group: "fellows",
+    photo: "yashowardhanTiwari",
+    areas: ["ai-frontier-technologies"],
     bio: "Yashowardhan Tiwari is a legal scholar, public policy professional and academic administrator with over five years of experience in policy research, constitutional studies, institutional development and higher education. A Silver Medalist and Second Rank holder in the LL.M. programme at Jindal Global Law School, he began his career as a GRIP Scholar at JGLS before joining India Foundation as a Research Fellow in the Centre for Constitutional & Legal Studies, where he conceptualised and coordinated major conferences including the 6th Indian Ocean Conference and successive Young Thinkers' Meets. He currently serves as Program Manager in the Office of the Vice Chancellor at Rishihood University, contributing to institutional strategy and thought leadership. He previously revived the Good Governance Yatra as Program Manager, Public Policy at Rashtram School of Public Leadership. A columnist and researcher, his interests span public policy, constitutional law, decolonial studies and modern Indian history.",
   },
   {
@@ -46,8 +46,8 @@ export const people = [
     role: "Distinguished Fellow",
     lead: "Urban Planning",
     group: "fellows",
-    photo: null,
-    areas: ["urban-water-management"],
+    photo: "puneetMishra",
+    areas: ["cities-urban-resilience"],
     bio: "Dr. Puneet Mishra is an urban planning professional, academician and researcher with expertise in strategic urban development, land use planning, infrastructure planning and spatial analytics. He holds a Ph.D. in Urban Planning from IIT Roorkee and a Master's in City Planning from IIT Kharagpur, and currently serves as Senior Urban Planner at the National Institute of Urban Affairs, New Delhi. Over his career, he has contributed to public and private sector initiatives spanning urban policy, regional planning, the informal economy, infrastructure development and sustainable growth, collaborating with government agencies, development authorities, academic institutions and international organisations to support evidence-based planning. He has published extensively in leading international journals and regularly contributes to policy discussions on urban transformation and governance. Combining research, analytical thinking and practical planning experience, his current focus is providing strategic guidance on urban and regional development, economic competitiveness, infrastructure planning and sustainable growth.",
   },
   {
@@ -56,19 +56,9 @@ export const people = [
     role: "Distinguished Fellow",
     lead: "AI & Frontier Technology",
     group: "fellows",
-    photo: null,
-    areas: ["ai-frontier-technology"],
+    photo: "nipponDash",
+    areas: ["ai-frontier-technologies"],
     bio: "Nippon Kumar Dash is a senior digital commerce and growth leader with over a decade of experience building market-defining online businesses in India's consumer electronics industry. He currently leads online sales for the Smartphones division at a leading global consumer electronics corporate, driving strategy, market positioning and revenue growth across digital channels. In a prior role at the same company, he headed e-commerce for Personal Computing, taking the tablet segment to the number one position in India and establishing the laptop portfolio as a top-three premium brand. He has also served as an e-commerce Practice Leader at a global management consulting firm and held a senior strategy role at India's largest digital marketplace, where he developed mobile category roadmaps, introduced search advertising for mobile brands and implemented AI/ML-driven dynamic pricing models. He holds an MBA from Strathclyde Business School, University of Strathclyde, Glasgow.",
-  },
-  {
-    slug: "uttam-mishra",
-    name: "Uttam Mishra",
-    role: "Visiting Fellow",
-    lead: "Trade and Macroeconomics",
-    group: "fellows",
-    photo: null,
-    areas: ["economic-strategy"],
-    bio: "Uttam K. Mishra is a senior policy and regulatory professional with a fourteen-year career at the forefront of technology governance across Telecom, Energy, IT, E-commerce and Broadcasting. Grounded in mathematics and finance, he has built distinctive expertise at the intersection of domestic regulation and geopolitical risk, focusing on how global technology platforms challenge national security and sovereign governance. He has been closely associated with India's telecom transformation and clean energy transition, and currently serves as Senior Manager, Policy & Regulatory Affairs at Krafton India, applying his experience to platform governance and content regulation in interactive entertainment. He is a regular contributor to think-tank discussions and a familiar presence at the Raisina Dialogue, India's flagship geopolitics conference, where his insights bridge business strategy, regulatory affairs and geopolitical intelligence. He holds an MBA in Finance & Mathematics from Gautam Buddha University.",
   },
   {
     slug: "himanshu-kumar",
@@ -76,7 +66,7 @@ export const people = [
     role: "Visiting Fellow",
     lead: "Developmental Law",
     group: "fellows",
-    photo: null,
+    photo: "himanshuKumar",
     areas: [],
     bio: "Himanshu Kumar is an advocate and public affairs professional with over eight years of experience in legal practice, political consulting and public engagement. As an independent legal practitioner, he regularly appears before the Delhi High Court and the District Courts of Delhi and Gautam Budh Nagar, with a practice spanning criminal law, civil litigation, matrimonial disputes, commercial litigation and intellectual property rights. He is enrolled with the Bar Council of Delhi and is an active member of the Delhi High Court Bar Association. Alongside his legal career, he serves as Political Consultant and Advisor to Shri Shaurya Doval, playing a key role in planning and executing political and social outreach initiatives, including stakeholder engagement and campaign strategy. With academic training in both Computer Science Engineering and Law, he brings an interdisciplinary perspective to legal problem-solving and public affairs. He holds an LL.B. from Uttarakhand Technical University and a B.Tech. from Cochin University of Science & Technology.",
   },
@@ -86,8 +76,8 @@ export const people = [
     role: "Visiting Fellow",
     lead: "Energy & Tourism",
     group: "fellows",
-    photo: null,
-    areas: ["energy-security"],
+    photo: "shivaniBadgaiyanTiwari",
+    areas: ["energy-mobility-transition"],
     bio: "Shivani Badgaiyan Tiwari is a policy researcher and academic currently empaneled as a Consultant in the Directorate of Archaeology, Archives and Museums, Bhopal (Madhya Pradesh). A former Research Fellow at India Foundation, she completed her graduation (B.A.) from Devi Ahilya Vishwavidyalaya, Indore, and holds an M.A. in Political Science from Maitreyi College, University of Delhi. Her earlier experience includes a research internship under the Deputy Director at the then Nehru Memorial Museum & Library, New Delhi, a role as Senior Research Assistant at the Prime Ministers Museum & Library, and as a Research Associate at Tagbin Services Pvt. Ltd. Her research interests centre on culture and public policy, Indian political history and political thought, reflecting a career built at the intersection of governance, heritage and academic research.",
   },
   {
@@ -96,7 +86,7 @@ export const people = [
     role: "Visiting Fellow",
     lead: "Outreach & Communication",
     group: "fellows",
-    photo: null,
+    photo: "kunalRaj",
     areas: [],
     bio: "Kunal Raj is a strategic communications and public affairs professional with nine years of experience spanning media relations, political communications and reputation management. Working as an independent consultant, he brings a sophisticated understanding of how ideas, narratives and policy positions are shaped, communicated and received across diverse audiences and institutional contexts. His portfolio spans national media outreach, policy communication strategy and multi-stakeholder engagement, with extensive experience navigating the intersection of corporate affairs and government relations, advising clients on positioning themselves credibly within India's complex political and regulatory environment. His core interests lie in the evolving dynamics of corporate-government relations and Indian politics, where he combines editorial sensibility, political awareness and communications craft to help institutions and individuals build durable presence and credibility in the public arena. He holds a Master's degree in Journalism.",
   },
@@ -106,8 +96,8 @@ export const people = [
     role: "Visiting Fellow",
     lead: "Waste Water & Urban Water Management",
     group: "fellows",
-    photo: null,
-    areas: ["urban-water-management"],
+    photo: "pranaySingh",
+    areas: ["cities-urban-resilience"],
     bio: "Pranay Singh is a law graduate and public policy professional with over three years of experience working at the intersection of governance, political economy and public affairs. He currently serves as Deputy Manager, Government Relations at Koan Advisory Group, working on government engagement, stakeholder management and policy advocacy. He previously served as Program Manager at Rishihood University and as a Mukherjee Fellow, gaining extensive experience in legislative drafting, election analysis, policy communication and institutional engagement. His research interests focus on the political economy of India, particularly caste politics, governance, sub-nationalism and comparative development models adopted by Indian states. He is committed to evidence-based policymaking, interdisciplinary research and strengthening public institutions through meaningful policy engagement. He holds a Bachelor of Laws (LL.B.).",
   },
   {
@@ -115,9 +105,9 @@ export const people = [
     name: "Nishant Singh",
     role: "Research Associate",
     lead: null,
-    group: "research",
-    photo: null,
-    areas: ["economic-strategy"],
+    group: "fellows",
+    photo: "nishantSingh",
+    areas: ["economic-strategy-growth"],
     bio: "Nishant Singh is a Research Associate at the Centre for Economic Growth, where he contributes to evidence-based public policy research through economic analysis, data-driven insights and policy-oriented publications. His work spans macroeconomic monitoring, fiscal policy, monetary policy, public finance, development economics and socio-economic research, with a focus on translating complex economic developments into actionable policy recommendations. He has experience conducting quantitative and qualitative research, analysing economic indicators, preparing policy briefs, developing research reports and creating data visualisations to support informed decision-making. Nishant holds a Master's degree in Economics from Jawaharlal Nehru University and a B.A. (Hons) in Economics from Banaras Hindu University. His research interests include economic growth, public policy, labour and employment, education, healthcare, financial markets and sustainable development, and he is committed to promoting evidence-based governance through rigorous research and engagement with policymakers, academia and industry.",
   },
 ];

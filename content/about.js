@@ -1,47 +1,27 @@
-// About page copy, taken from "Changes on CEG website.pdf".
+// About page copy. Who we are, vision and mission are from "CEG Website.pdf";
+// the rest is from "Changes on CEG website.pdf".
 
 export const about = {
   whoWeAre: {
-    title: "Ideas that shape India's future",
+    title: "Who we are",
     paragraphs: [
-      "Centre for Economic Growth (CEG) is an independent policy think tank committed to advancing India's national interest through evidence based research, constructive advocacy, and high-quality policy dialogue.",
-      "We were founded on a single conviction that the distance between India's ambitions and its policy reality can be closed but only with better knowledge, sharper analysis, and more purposeful engagement between the world of ideas and the world of governance.",
+      "CEG is an independent policy think tank based in New Delhi, committed to advancing India's national interest through evidence-based research, constructive advocacy and high-quality policy dialogue. Our work spans the questions that will define India's coming decades, from defence and frontier technologies to energy, climate, cities, critical minerals, economic strategy and the future of work. We bring together policymakers, industry, academia and civil society to turn rigorous analysis into practical, actionable solutions. Our aim is a secure, prosperous and resilient India that is ready to lead in a changing world.",
     ],
   },
 
   vision: {
     title: "Our vision",
-    text: "Centre for Economic Growth envisions an India where policy leadership in its most consequential sectors is built on evidence, not assumption, and where research on defence self-reliance, energy security, urban resilience and macroeconomic strategy comes together into one coherent national growth agenda instead of four disconnected ones.",
-    points: [
-      "Establishing policy leadership in India's most consequential sectors",
-      "Creating affirmative impact through evidence-led advocacy",
-      "Providing a platform for cross-sector idea exchange and debate",
-    ],
+    text: "We see India entering its centenary of independence in 2047 as a developed nation: secure, prosperous, technologically capable and resilient, with growth that is both inclusive and sustainable. We envision an India whose choices are guided by rigorous ideas, and which helps shape the global order rather than simply adapting to it.",
   },
 
   mission: {
     title: "Our mission",
-    text: "CEG brings academicians, technologists, industry leaders, former officials, policymakers, legislators and civil society change makers onto a common platform, combining deep domain expertise across defense, energy, urban infrastructure and economic policy to design governance models that are rigorous, implementable and built for scale. We believe policy conceived in silos cannot serve an economy that is, by its nature, deeply interconnected.",
-    points: [
-      "Policy analysis grounded in rigorous, sector-specific research",
-      "Actionable recommendations for governments, regulators and industry",
-      "An integrated economic vision anchored in national priorities",
-    ],
-  },
-
-  coreIdea: {
-    title: "Core idea",
-    text: "No single template of policy can address challenges as distinct as drone manufacturing, nuclear power generation, urban water stress, artificial intelligence and long-horizon macroeconomic strategy; each demands its own depth of technical understanding. But these sectors interlock in practice: a drone fleet cannot scale without a secure power grid or AI-enabled autonomy, a city cannot grow without secure water, and an economy cannot compound without security across every one of these dimensions. CEG's core idea is to link deep, sector-specific research with India's wider economic strategy, so that progress in one domain strengthens the others instead of undercutting them.",
-    points: [
-      "Deep-dive, domain-specific research across priority sectors",
-      "Innovative, implementable policy solutions for government and industry",
-      "Structured discussion, debate and multi-stakeholder consulting",
-    ],
+    text: "CEG's mission is to advance India's national interest through independent, evidence-based research on the challenges that will define the road to 2047, from strategic affairs and frontier technologies to energy, climate, cities, critical minerals, economic strategy and the future of work. We approach these areas together rather than in silos, because the most consequential policy questions cut across sectors. Through constructive advocacy and high-quality policy dialogue, we bring together government, industry, academia and civil society to turn analysis into practical solutions. In doing so, we aim to help build the ideas, institutions and capabilities that a developed India will need.",
   },
 
   focusAreas: {
     title: "Our focus areas",
-    text: "CEG's research and advocacy is organised around five sectors that we believe are foundational to India's next phase of growth.",
+    text: "CEG's research and advocacy is organised around eight areas that we believe are foundational to India's next phase of growth.",
   },
 
   principles: {

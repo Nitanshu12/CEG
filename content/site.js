@@ -14,16 +14,11 @@ export const site = {
     addressLines: ["Office address to be added", "New Delhi, India"], // placeholder
   },
 
-  // icon: a key from components/SocialIcons.js
+  // icon: a key from components/SocialLinks.js
   social: [
     { label: "LinkedIn", href: "#", icon: "linkedin" }, // placeholder links
     { label: "X", href: "#", icon: "x" },
     { label: "YouTube", href: "#", icon: "youtube" },
-  ],
-
-  // Only languages with `available: true` can be selected.
-  languages: [
-    { code: "en", label: "English", available: true },
-    { code: "hi", label: "Hindi (coming soon)", available: false },
+    { label: "Instagram", href: "#", icon: "instagram" },
   ],
 };

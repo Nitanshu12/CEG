@@ -10,7 +10,6 @@ export const mainNav = [
     children: [
       { label: "Who we are", href: "/about#who-we-are" },
       { label: "Vision and mission", href: "/about#vision-mission" },
-      { label: "Core idea", href: "/about#core-idea" },
       { label: "Our focus areas", href: "/about#focus-areas" },
       { label: "Guiding principles", href: "/about#guiding-principles" },
       { label: "Work with us", href: "/work-with-us" },
@@ -20,13 +19,16 @@ export const mainNav = [
   {
     label: "Research",
     href: "/research",
-    blurb: "Five sectors we believe are foundational to India's next phase of growth.",
+    blurb: "Eight areas of research on the questions that will define India's road to 2047.",
     children: [
-      { label: "Defence and strategic technologies", href: "/research/defence-strategic-technologies" },
-      { label: "AI and frontier technology", href: "/research/ai-frontier-technology" },
-      { label: "Energy security", href: "/research/energy-security" },
-      { label: "Urban water management", href: "/research/urban-water-management" },
-      { label: "Economic strategy", href: "/research/economic-strategy" },
+      { label: "Strategic Affairs & Defence Technology", href: "/research/strategic-affairs-defence-technology" },
+      { label: "AI & Frontier Technologies", href: "/research/ai-frontier-technologies" },
+      { label: "Energy & Mobility Transition", href: "/research/energy-mobility-transition" },
+      { label: "Climate & Environment", href: "/research/climate-environment" },
+      { label: "Cities & Urban Resilience", href: "/research/cities-urban-resilience" },
+      { label: "Economic Strategy & Growth", href: "/research/economic-strategy-growth" },
+      { label: "Critical Minerals & Resilient Supply Chains", href: "/research/critical-minerals-supply-chains" },
+      { label: "Future of Work & Human Capital", href: "/research/future-of-work-human-capital" },
     ],
   },
   {

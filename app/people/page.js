@@ -4,7 +4,7 @@ import { getPeopleGroups } from "@/lib/content";
 
 export const metadata = {
   title: "People",
-  description: "The advisors, fellows and researchers of the Centre for Economic Growth.",
+  description: "The leadership and visiting fellows of the Centre for Economic Growth.",
 };
 
 export default async function PeoplePage() {

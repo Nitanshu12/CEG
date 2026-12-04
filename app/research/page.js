@@ -5,7 +5,7 @@ import { getAbout, getResearchAreas } from "@/lib/content";
 
 export const metadata = {
   title: "Research",
-  description: "CEG's research is organised around five sectors foundational to India's next phase of growth.",
+  description: "CEG's research and advocacy is organised around eight areas.",
 };
 
 export default async function ResearchPage() {
@@ -26,13 +26,6 @@ export default async function ResearchPage() {
                   <Link href={`/research/${area.slug}`}>{area.title}</Link>
                 </h2>
                 <p>{area.summary}</p>
-                <ul className="chips">
-                  {area.themes.map((theme) => (
-                    <li className="chip" key={theme}>
-                      {theme}
-                    </li>
-                  ))}
-                </ul>
                 <Link className="link" href={`/research/${area.slug}`} aria-label={`Explore ${area.title}`}>
                   Explore this area
                 </Link>

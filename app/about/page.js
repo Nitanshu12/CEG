@@ -5,27 +5,16 @@ import { getAbout, getResearchAreas } from "@/lib/content";
 
 export const metadata = {
   title: "About us",
-  description: "Who we are, our vision and mission, core idea, focus areas and guiding principles.",
+  description: "Who we are, our vision and mission, focus areas and guiding principles.",
 };
 
 // The links in the side menu; each `id` matches a section below.
 const sections = [
   { id: "who-we-are", label: "Who we are" },
   { id: "vision-mission", label: "Vision and mission" },
-  { id: "core-idea", label: "Core idea" },
   { id: "focus-areas", label: "Our focus areas" },
   { id: "guiding-principles", label: "Guiding principles" },
 ];
-
-function Points({ items }) {
-  return (
-    <ul className="points">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
 
 export default async function AboutPage() {
   const about = await getAbout();
@@ -67,23 +56,14 @@ export default async function AboutPage() {
                 <div>
                   <h2>{about.vision.title}</h2>
                   <p>{about.vision.text}</p>
-                  <Points items={about.vision.points} />
                 </div>
                 <div>
                   <h2>{about.mission.title}</h2>
                   <p>{about.mission.text}</p>
-                  <Points items={about.mission.points} />
                 </div>
               </div>
             </section>
 
-            <section className="about__section" id="core-idea">
-              <h2>{about.coreIdea.title}</h2>
-              <div className="prose">
-                <p>{about.coreIdea.text}</p>
-              </div>
-              <Points items={about.coreIdea.points} />
-            </section>
 
             <section className="about__section" id="focus-areas">
               <h2>{about.focusAreas.title}</h2>
@@ -94,7 +74,6 @@ export default async function AboutPage() {
                     <h3 className="row-title">
                       <Link href={`/research/${area.slug}`}>{area.title}</Link>
                     </h3>
-                    <p>{area.description}</p>
                   </li>
                 ))}
               </ul>

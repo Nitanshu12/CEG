@@ -36,16 +36,6 @@ export default async function ResearchAreaPage({ params }) {
             <div className="prose">
               <p>{area.description}</p>
             </div>
-            <aside className="panel">
-              <h2 className="panel__title">Themes</h2>
-              <ul className="chips">
-                {area.themes.map((theme) => (
-                  <li className="chip" key={theme}>
-                    {theme}
-                  </li>
-                ))}
-              </ul>
-            </aside>
           </div>
         </div>
       </section>
