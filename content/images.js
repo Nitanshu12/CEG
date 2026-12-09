@@ -1,9 +1,10 @@
 // Image library. Every picture on the site is referenced by its key here,
 // so replacing a stand-in photo means changing one entry.
 //
-// All current photos are stand-ins from Wikimedia Commons. Their licences
-// require credit, which the /credits page prints from this file. When CEG's
-// own photos replace them, remove the `credit` field.
+// Stand-in photos come from Wikimedia Commons or Unsplash, and the /credits
+// page prints their credit lines from this file. (Wikimedia licences require
+// the credit; the Unsplash License does not, but credit is given anyway.)
+// When CEG's own photos replace them, remove the `credit` field.
 
 export const images = {
   readingRoom: {
@@ -16,41 +17,78 @@ export const images = {
     alt: "A reading room with long tables and chandeliers",
     credit: { author: "Guywelch2000", licence: "CC BY 4.0", href: "https://commons.wikimedia.org/wiki/File:Suzzallo_Reading_Room_University_of_Washington_restoration_Seattle_Washington_2026.jpg" },
   },
-  windTurbines: {
-    src: "/images/wind-turbines.jpg",
-    alt: "Offshore wind turbines standing in a calm sea",
-    credit: { author: "Andy Dingley", licence: "CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Barrow_Offshore_wind_turbines_NR.jpg" },
+
+  // Publications (Unsplash)
+  pubCleanEnergy: {
+    src: "/images/publications/clean-energy.jpg",
+    alt: "Wind turbines on a ridge below misty hills",
+    credit: { author: "Milin John", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/DsFQmrSy_9o" },
   },
-  reservoir: {
-    src: "/images/reservoir.jpg",
-    alt: "A dried reservoir bed of cracked mud running to distant water",
-    position: "50% 60%",
-    credit: { author: "Basotxerri", licence: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Yesa_-_Embalse_-_Sequ%C3%ADa_01.jpg" },
+  pubInequality: {
+    src: "/images/publications/inequality.jpg",
+    alt: "Tarpaulin-roofed homes below high-rise apartment blocks in Mumbai",
+    position: "50% 70%",
+    credit: { author: "Zoshua Colah", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/_L-B7rRZNp4" },
   },
-  circuitBoard: {
-    src: "/images/circuit-board.jpg",
-    alt: "A printed circuit board with chips and capacitors seen from above",
-    credit: { author: "Mister rf", licence: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:CanoScan_5600F_main_PCB_top_view.jpg" },
+  pubUttarakhand: {
+    src: "/images/publications/uttarakhand.jpg",
+    alt: "Rishikesh, Uttarakhand, with the Ganga running between forested hills",
+    credit: { author: "Travel With Enfield", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/mxoH7NtRJA8" },
   },
-  siliconChip: {
-    src: "/images/silicon-chip.jpg",
-    alt: "The surface of a silicon chip under a microscope",
-    credit: { author: "Alexander Klepnev", licence: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Silicon_chip_from_a_computer_laser_mouse_under_a_microscope_50%D1%85.jpg" },
+  pubEconomy: {
+    src: "/images/publications/economy-8-trillion.jpg",
+    alt: "The Bombay Stock Exchange tower in Mumbai against a blue sky",
+    position: "50% 35%",
+    credit: { author: "Aakash Goel", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/PzhuGj9T_Ms" },
   },
-  bridgeNight: {
-    src: "/images/bridge-night.jpg",
-    alt: "A cable-stayed bridge lit at night over a river",
-    credit: { author: "Steven Lek", licence: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Erasmusbrug_Rotterdam_night_2018.jpg" },
+  pubManufacturing: {
+    src: "/images/publications/manufacturing.jpg",
+    alt: "Workers operating a large industrial machine together",
+    credit: { author: "Zoshua Colah", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/V7BRdLkbzpY" },
   },
-  highway: {
-    src: "/images/highway.jpg",
-    alt: "An empty highway curving through open country",
-    credit: { author: "DXR", licence: "CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Utah_State_Route_24,_Near_Mile_92_view_in_Direction_North-West_110814_2.jpg" },
+
+  // Research areas (Unsplash)
+  areaDefence: {
+    src: "/images/areas/defence.jpg",
+    alt: "An Indian Air Force Tejas fighter on the runway",
+    position: "60% 60%",
+    credit: { author: "Anil Sharma", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/Kpa7d_60QlU" },
   },
-  evCharging: {
-    src: "/images/ev-charging.jpg",
-    alt: "A charging cable plugged into an electric car",
-    credit: { author: "Ivan Radic", licence: "CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Close-up_of_an_electric_car_charging._Traffic_lights_in_a_blurry_background.jpg" },
+  areaAi: {
+    src: "/images/areas/ai.jpg",
+    alt: "An aisle between rows of server racks in a data centre",
+    credit: { author: "İsmail Enes Ayhan", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/lVZjvw-u9V8" },
+  },
+  areaEnergy: {
+    src: "/images/areas/energy.jpg",
+    alt: "Rows of solar panels across a green field, seen from above",
+    credit: { author: "Andreas Gücklhorn", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/Ilpf2eUPpUE" },
+  },
+  areaClimate: {
+    src: "/images/areas/climate.jpg",
+    alt: "People cycling and riding through a flooded city street in India",
+    credit: { author: "Dibakar Roy", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/P7Z3HwNWPeQ" },
+  },
+  areaCities: {
+    src: "/images/areas/cities.jpg",
+    alt: "New high-rise towers above older low-rise housing in Byculla, Mumbai",
+    position: "50% 40%",
+    credit: { author: "Zoshua Colah", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/c-SR4nV6czM" },
+  },
+  areaEconomy: {
+    src: "/images/areas/economy.jpg",
+    alt: "Cranes loading a container ship at a busy port at dusk",
+    credit: { author: "Timelab", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/yx20mpDyr2I" },
+  },
+  areaMinerals: {
+    src: "/images/areas/minerals.jpg",
+    alt: "Terraced walls of a large open-pit mine, seen from above",
+    credit: { author: "Chenyue Huang", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/dBezr2Cy8j8" },
+  },
+  areaWork: {
+    src: "/images/areas/work.jpg",
+    alt: "Workers at their stations on a garment factory floor",
+    credit: { author: "EqualStock", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/Mv4gduCPx5Q" },
   },
 
   // People. CEG's own photos, so no credit line.

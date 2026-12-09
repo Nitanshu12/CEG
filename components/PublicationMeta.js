@@ -1,6 +1,7 @@
 import { formatDate } from "@/lib/format";
 
-// The line under a publication title: type, date, reading time.
+// The line under a publication title: type, date, and the reading time or,
+// for work published elsewhere, the outlet.
 export default function PublicationMeta({ publication, typeLabel }) {
   return (
     <ul className="meta">
@@ -8,7 +9,7 @@ export default function PublicationMeta({ publication, typeLabel }) {
       <li>
         <time dateTime={publication.date}>{formatDate(publication.date)}</time>
       </li>
-      <li>{publication.readTime}</li>
+      {publication.source ? <li>{publication.source.outlet}</li> : publication.readTime && <li>{publication.readTime}</li>}
     </ul>
   );
 }

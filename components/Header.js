@@ -23,7 +23,7 @@ export default async function Header() {
 
       <header className="site-header">
         <div className="container site-header__inner">
-          <Logo />
+          <Logo priority />
           <MainNav items={mainNav} />
         </div>
       </header>

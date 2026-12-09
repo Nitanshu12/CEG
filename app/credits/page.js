@@ -10,7 +10,7 @@ export default async function CreditsPage() {
 
   return (
     <>
-      <PageHeader title="Photo credits" lead="Photographs on this site that are used under an open licence." />
+      <PageHeader title="Photo credits" lead="Photographs on this site that are used under an open licence or the Unsplash License." />
       <section className="section section--tight">
         <div className="container">
           <ul className="credits">
@@ -20,7 +20,7 @@ export default async function CreditsPage() {
                 <a className="text-link" href={image.credit.href}>
                   {image.credit.author}
                 </a>
-                , {image.credit.licence}, via Wikimedia Commons.
+                , {image.credit.licence}, via {image.credit.source ?? "Wikimedia Commons"}.
               </li>
             ))}
           </ul>

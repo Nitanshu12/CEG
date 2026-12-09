@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LuDownload } from "react-icons/lu";
+import { LuArrowUpRight, LuDownload } from "react-icons/lu";
 import PageHeader from "@/components/PageHeader";
 import Media from "@/components/Media";
 import PublicationCard from "@/components/PublicationCard";
 import PublicationMeta from "@/components/PublicationMeta";
+import { formatDateOrdinal } from "@/lib/format";
 import { getPublication, getPublications, getPublicationTypes, getResearchArea } from "@/lib/content";
 
 export async function generateStaticParams() {
@@ -41,6 +42,18 @@ export default async function PublicationPage({ params }) {
               {publication.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {publication.source && (
+                <>
+                  <p>
+                    <a href={publication.source.url} target="_blank" rel="noopener noreferrer">
+                      Read the full article on {publication.source.outlet}
+                    </a>
+                  </p>
+                  <p className="source-note">
+                    This article was published in {publication.source.outlet} on {formatDateOrdinal(publication.date)}.
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
@@ -62,7 +75,12 @@ export default async function PublicationPage({ params }) {
                 </div>
               )}
             </dl>
-            {publication.pdf ? (
+            {publication.source ? (
+              <a className="btn btn--primary" href={publication.source.url} target="_blank" rel="noopener noreferrer">
+                Read on {publication.source.outlet}
+                <LuArrowUpRight aria-hidden="true" />
+              </a>
+            ) : publication.pdf ? (
               <a className="btn btn--primary" href={publication.pdf} download>
                 <LuDownload aria-hidden="true" />
                 Download PDF

@@ -8,7 +8,7 @@ export const researchAreas = [
     slug: "strategic-affairs-defence-technology",
     title: "Strategic Affairs & Defence Technology",
     shortTitle: "Defence",
-    image: null,
+    image: "areaDefence",
     summary:
       "India's security environment is being reshaped by an assertive China, persistent cross-border threats and intensifying competition across the Indo-Pacific.",
     description:
@@ -18,7 +18,7 @@ export const researchAreas = [
     slug: "ai-frontier-technologies",
     title: "AI & Frontier Technologies",
     shortTitle: "AI",
-    image: "circuitBoard",
+    image: "areaAi",
     summary:
       "Artificial intelligence, semiconductors and quantum technologies will shape economic power and national security in the decades ahead.",
     description:
@@ -28,7 +28,7 @@ export const researchAreas = [
     slug: "energy-mobility-transition",
     title: "Energy & Mobility Transition",
     shortTitle: "Energy",
-    image: "windTurbines",
+    image: "areaEnergy",
     summary:
       "India must meet the energy needs of a fast-growing economy while moving towards net zero by 2070.",
     description:
@@ -38,7 +38,7 @@ export const researchAreas = [
     slug: "climate-environment",
     title: "Climate & Environment",
     shortTitle: "Climate",
-    image: null,
+    image: "areaClimate",
     summary:
       "India is among the countries most exposed to climate change, facing extreme heat, floods, rising seas and growing stress on agriculture.",
     description:
@@ -48,7 +48,7 @@ export const researchAreas = [
     slug: "cities-urban-resilience",
     title: "Cities & Urban Resilience",
     shortTitle: "Cities",
-    image: "reservoir",
+    image: "areaCities",
     summary:
       "Indian cities will be home to hundreds of millions more people by mid-century, and how they are governed and financed will shape the country's growth.",
     description:
@@ -58,7 +58,7 @@ export const researchAreas = [
     slug: "economic-strategy-growth",
     title: "Economic Strategy & Growth",
     shortTitle: "Economy",
-    image: "bridgeNight",
+    image: "areaEconomy",
     summary:
       "India's goal of becoming a developed nation by 2047 calls for sustained high growth, a stronger manufacturing base and a bigger place in global trade.",
     description:
@@ -68,7 +68,7 @@ export const researchAreas = [
     slug: "critical-minerals-supply-chains",
     title: "Critical Minerals & Resilient Supply Chains",
     shortTitle: "Minerals",
-    image: null,
+    image: "areaMinerals",
     summary:
       "Clean energy, electronics and defence all depend on minerals that are concentrated in a few countries and are increasingly used as geopolitical leverage.",
     description:
@@ -78,7 +78,7 @@ export const researchAreas = [
     slug: "future-of-work-human-capital",
     title: "Future of Work & Human Capital",
     shortTitle: "Work",
-    image: null,
+    image: "areaWork",
     summary:
       "India's young workforce is one of its greatest assets, but turning it into productive employment is a defining challenge, especially as automation and AI reshape work.",
     description:

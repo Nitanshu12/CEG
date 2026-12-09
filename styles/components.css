@@ -162,3 +162,6 @@ a.chip:hover { border-color: var(--color-ink); }
 @media (max-width: 40rem) { .form { grid-template-columns: minmax(0, 1fr); } }
 
 .empty { padding-block: var(--space-2xl); border-block: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); }
+
+/* "This article was published in …" at the foot of work published elsewhere */
+.prose .source-note { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-weight: 700; }
