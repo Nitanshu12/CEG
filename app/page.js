@@ -14,7 +14,7 @@ const collaborationRoutes = ["Research partnerships", "Events and dialogue", "Fe
 
 // The one event announced on the homepage (hero panel and events section).
 // Only the title is shown; add a date and venue here when they are fixed.
-const HOME_EVENT = "The Inaugural Launch of CEG";
+const HOME_EVENT = { title: "The Inaugural Launch of CEG", href: "/events/inaugural-launch-of-ceg" };
 
 // The image key (from content/images.js) used behind the hero.
 const HERO_IMAGE = "readingRoom";
@@ -60,7 +60,9 @@ export default async function HomePage() {
           <aside className="hero__sheet" aria-label="Next event and featured publication">
             <div className="hero__sheet-item">
               <p className="hero__sheet-label">Upcoming event</p>
-              <h2 className="row-title">{HOME_EVENT}</h2>
+              <h2 className="row-title">
+                <Link href={HOME_EVENT.href}>{HOME_EVENT.title}</Link>
+              </h2>
             </div>
 
             <div className="hero__sheet-item">
@@ -155,7 +157,9 @@ export default async function HomePage() {
             </Link>
           </div>
           <article className="event-feature event-feature--solo on-ink">
-            <h3>{HOME_EVENT}</h3>
+            <h3>
+              <Link href={HOME_EVENT.href}>{HOME_EVENT.title}</Link>
+            </h3>
           </article>
         </div>
       </section>

@@ -13,7 +13,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const event = await getEvent(slug);
-  return event ? { title: event.title, description: event.summary } : {};
+  return event ? { title: event.title, description: event.summary ?? undefined } : {};
 }
 
 export default async function EventPage({ params }) {
@@ -21,17 +21,25 @@ export default async function EventPage({ params }) {
   const event = await getEvent(slug);
   if (!event) notFound();
 
-  const area = await getResearchArea(event.area);
-  const isUpcoming = event.date >= (await getToday());
+  const area = event.area ? await getResearchArea(event.area) : null;
+  const isUpcoming = !event.date || event.date >= (await getToday());
+  // Only the details that are set; an undated event shows "To be announced".
+  const details = [
+    ["Date", event.date ? formatDate(event.date) : "To be announced"],
+    ["Time", event.time],
+    ["Venue", event.venue],
+  ].filter(([, value]) => value);
 
   return (
     <>
-      <PageHeader title={event.title} lead={event.summary} trail={[{ label: "Events", href: "/events" }]}>
+      <PageHeader title={event.title} lead={event.summary ?? undefined} trail={[{ label: "Events", href: "/events" }]}>
         <ul className="meta">
-          <li className="meta__type">{event.format}</li>
-          <li>
-            <time dateTime={event.date}>{formatDate(event.date)}</time>
-          </li>
+          {event.format && <li className="meta__type">{event.format}</li>}
+          {event.date && (
+            <li>
+              <time dateTime={event.date}>{formatDate(event.date)}</time>
+            </li>
+          )}
           <li>{isUpcoming ? "Upcoming" : "Event report"}</li>
         </ul>
       </PageHeader>
@@ -42,25 +50,19 @@ export default async function EventPage({ params }) {
             {event.report ? (
               event.report.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
             ) : (
-              <p>{isUpcoming ? "The full programme and speaker list will be published here closer to the date." : "The report for this event will be published here soon."}</p>
+              <p>{isUpcoming ? "The date, venue and programme will be published here soon." : "The report for this event will be published here soon."}</p>
             )}
           </div>
 
           <aside className="panel">
             <h2 className="panel__title">Event details</h2>
             <dl className="facts">
-              <div>
-                <dt>Date</dt>
-                <dd>{formatDate(event.date)}</dd>
-              </div>
-              <div>
-                <dt>Time</dt>
-                <dd>{event.time}</dd>
-              </div>
-              <div>
-                <dt>Venue</dt>
-                <dd>{event.venue}</dd>
-              </div>
+              {details.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
               {area && (
                 <div>
                   <dt>Research area</dt>

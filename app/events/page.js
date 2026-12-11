@@ -24,6 +24,7 @@ export default async function EventsPage() {
         </div>
       </section>
 
+      {past.length > 0 && (
       <section className="section" id="reports">
         <div className="container split-head">
           <div>
@@ -33,6 +34,7 @@ export default async function EventsPage() {
           <EventList events={past} linkLabel="Read report" />
         </div>
       </section>
+      )}
     </>
   );
 }

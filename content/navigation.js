@@ -45,11 +45,6 @@ export const mainNav = [
   {
     label: "Events",
     href: "/events",
-    blurb: "Roundtables, conferences and dialogues that bring research into the room.",
-    children: [
-      { label: "Upcoming events", href: "/events#upcoming" },
-      { label: "Event reports", href: "/events#reports" },
-    ],
   },
 ];
 
@@ -77,7 +72,6 @@ export const footerNav = [
     title: "Connect",
     links: [
       { label: "Upcoming events", href: "/events#upcoming" },
-      { label: "Event reports", href: "/events#reports" },
       { label: "Contact us", href: "/contact" },
       { label: "Photo credits", href: "/credits" },
     ],
