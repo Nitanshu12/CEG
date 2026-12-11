@@ -5,7 +5,7 @@ import { getPublications, getPublicationTypes, getResearchAreas } from "@/lib/co
 
 export const metadata = {
   title: "Publications",
-  description: "Analysis, briefs, reports, journal articles and podcasts from CEG researchers.",
+  description: "Journal articles, briefs, reports and podcasts from CEG researchers.",
 };
 
 export default async function PublicationsPage() {
@@ -17,7 +17,7 @@ export default async function PublicationsPage() {
 
   return (
     <>
-      <PageHeader title="Publications" lead="Analysis, briefs, reports, journal articles and podcasts from CEG researchers." />
+      <PageHeader title="Publications" lead="Journal articles, briefs, reports and podcasts from CEG researchers." />
       <section className="section section--tight">
         <div className="container">
           {/* Suspense is required because the explorer reads the page URL */}

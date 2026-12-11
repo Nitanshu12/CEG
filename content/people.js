@@ -6,7 +6,7 @@
 
 export const peopleGroups = [
   { id: "leadership", title: "Leadership" },
-  { id: "fellows", title: "Visiting Fellows" },
+  { id: "fellows", title: "Fellows" },
 ];
 
 export const people = [
@@ -16,15 +16,15 @@ export const people = [
     role: "Founder & Chairman",
     lead: null,
     group: "leadership",
-    photo: null,
+    photo: "shauryaDoval",
     areas: [],
     bio: "Shaurya Doval is an investment professional and public policy thinker with nearly 25 years of international investment banking experience across London, New York and Singapore. He currently serves as Managing Director at Torch Investment Management, leading its global investment business and senior external relationships, with a career spanning principal finance, M&A, strategic advisory and corporate finance, including earlier roles at GE Capital, Morgan Stanley and Arthur Andersen, and as co-founder of Zeus Capital. An alumnus of Hindu College, University of Delhi, he is a Chartered Accountant with a dual MBA from London Business School and the University of Chicago Booth School of Business. He serves on the Governing Council of India Foundation and has driven rural-development initiatives in Uttarakhand, including the Buland Uttarakhand vision and Bemisaal Garhwal campaign. His honours include the Udyog Ratna Award, an Eisenhower Fellowship, and a Fellowship of the World Academy of Art and Science.",
   },
   {
     slug: "akshay-nayak",
     name: "Akshay Nayak",
-    role: "Director",
-    lead: null,
+    role: null,
+    lead: "Research & Strategy",
     group: "fellows",
     photo: "akshayNayak",
     areas: [],
@@ -33,7 +33,7 @@ export const people = [
   {
     slug: "yashowardhan-tiwari",
     name: "Yashowardhan Tiwari",
-    role: "Deputy Director",
+    role: null,
     lead: "Emerging Technology",
     group: "fellows",
     photo: "yashowardhanTiwari",

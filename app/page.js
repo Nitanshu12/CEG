@@ -4,29 +4,23 @@ import Media from "@/components/Media";
 import HomePublications from "@/components/HomePublications";
 import PublicationMeta from "@/components/PublicationMeta";
 import { LuArrowUpRight } from "react-icons/lu";
-import EventList from "@/components/EventList";
 import PersonCard from "@/components/PersonCard";
-import { getAbout, getPastEvents, getPeopleGroups, getPublications, getPublicationTypes, getResearchAreas, getSite, getUpcomingEvents } from "@/lib/content";
+import SectorSlider from "@/components/SectorSlider";
+import { getAbout, getPeopleGroups, getPublications, getPublicationTypes, getResearchAreas, getSite } from "@/lib/content";
 import { getImage } from "@/lib/images";
-import { dateParts, formatDate } from "@/lib/format";
 
 // The routes listed in the "Work with CEG" panel; each links to /work-with-us.
 const collaborationRoutes = ["Research partnerships", "Events and dialogue", "Fellowships and careers", "Internships"];
+
+// The one event announced on the homepage (hero panel and events section).
+// Only the title is shown; add a date and venue here when they are fixed.
+const HOME_EVENT = "The Inaugural Launch of CEG";
 
 // The image key (from content/images.js) used behind the hero.
 const HERO_IMAGE = "readingRoom";
 
 export default async function HomePage() {
-  const [site, about, areas, publications, types, events, reports, groups] = await Promise.all([
-    getSite(),
-    getAbout(),
-    getResearchAreas(),
-    getPublications(),
-    getPublicationTypes(),
-    getUpcomingEvents({ limit: 3 }),
-    getPastEvents({ limit: 2 }),
-    getPeopleGroups(),
-  ]);
+  const [site, about, areas, publications, types, groups] = await Promise.all([getSite(), getAbout(), getResearchAreas(), getPublications(), getPublicationTypes(), getPeopleGroups()]);
 
   const areaOptions = areas.map(({ slug, title, shortTitle }) => ({ slug, title, shortTitle }));
   const typeLabel = (slug) => types.find((type) => type.slug === slug)?.singular;
@@ -37,7 +31,6 @@ export default async function HomePage() {
   // event. That publication is left out of the "Latest" list below it.
   const featured = publications.find((item) => item.featured && item.type === "briefs-reports") ?? publications[0];
   const latest = publications.filter((item) => item.slug !== featured.slug);
-  const nextEvent = events[0];
   const heroImage = getImage(HERO_IMAGE);
 
   return (
@@ -65,25 +58,10 @@ export default async function HomePage() {
           </div>
 
           <aside className="hero__sheet" aria-label="Next event and featured publication">
-            {nextEvent && (
-              <div className="hero__sheet-item hero__event">
-                <time className="date-block" dateTime={nextEvent.date}>
-                  <span className="date-block__day">{dateParts(nextEvent.date).day}</span>
-                  <span className="date-block__month">
-                    {dateParts(nextEvent.date).month} {dateParts(nextEvent.date).year}
-                  </span>
-                </time>
-                <div>
-                  <h2 className="row-title">
-                    <Link href={`/events/${nextEvent.slug}`}>{nextEvent.title}</Link>
-                  </h2>
-                  <ul className="meta">
-                    <li className="meta__type">{nextEvent.format}</li>
-                    <li>{nextEvent.venue}</li>
-                  </ul>
-                </div>
-              </div>
-            )}
+            <div className="hero__sheet-item">
+              <p className="hero__sheet-label">Upcoming event</p>
+              <h2 className="row-title">{HOME_EVENT}</h2>
+            </div>
 
             <div className="hero__sheet-item">
               <h2 className="row-title">
@@ -104,17 +82,7 @@ export default async function HomePage() {
           </aside>
         </div>
 
-        <nav className="hero__areas" aria-label="Research areas">
-          <div className="container">
-            <ul>
-              {areas.map((area) => (
-                <li key={area.slug}>
-                  <Link href={`/research/${area.slug}`}>{area.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </nav>
+        <SectorSlider areas={areas} />
       </section>
 
       {/* Latest publications: lead story with an overlapping panel, list set lower */}
@@ -177,58 +145,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Events: the next event as a navy card, the rest and recent reports beside it */}
+      {/* Events: the one announced event as a navy card */}
       <section className="section">
-        <div className="container home-events">
-          {nextEvent && (
-            <article className="event-feature on-ink">
-              <time className="event-feature__date" dateTime={nextEvent.date}>
-                <span>{dateParts(nextEvent.date).day}</span>
-                {dateParts(nextEvent.date).month} {dateParts(nextEvent.date).year}
-              </time>
-              <div>
-                <h3>
-                  <Link href={`/events/${nextEvent.slug}`}>{nextEvent.title}</Link>
-                </h3>
-                <ul className="meta">
-                  <li className="meta__type">{nextEvent.format}</li>
-                  <li>{nextEvent.time}</li>
-                  <li>{nextEvent.venue}</li>
-                </ul>
-                <p>{nextEvent.summary}</p>
-                <Link className="btn" href={`/events/${nextEvent.slug}`}>
-                  Event details
-                </Link>
-              </div>
-            </article>
-          )}
-
-          <div className="home-events__main">
-            <div className="section-head">
-              <div>
-                <h2>Upcoming events</h2>
-                <p className="lead">Roundtables, conferences and dialogues that bring research into the room.</p>
-              </div>
-              <Link className="link" href="/events">
-                All events
-              </Link>
-            </div>
-            <EventList events={events.slice(1)} />
-
-            {reports.length > 0 && (
-              <div className="home-reports">
-                <h3>Recent event reports</h3>
-                <ul>
-                  {reports.map((report) => (
-                    <li key={report.slug}>
-                      <Link href={`/events/${report.slug}`}>{report.title}</Link>
-                      <time dateTime={report.date}>{formatDate(report.date)}</time>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+        <div className="container">
+          <div className="section-head">
+            <h2>Events</h2>
+            <Link className="link" href="/events">
+              All events
+            </Link>
           </div>
+          <article className="event-feature event-feature--solo on-ink">
+            <h3>{HOME_EVENT}</h3>
+          </article>
         </div>
       </section>
 
@@ -273,7 +201,7 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="home-people__more">
-              <h3>Visiting Fellows</h3>
+              <h3>Fellows</h3>
               <ul className="chips">
                 {widerTeam.map((person) => (
                   <li key={person.slug}>

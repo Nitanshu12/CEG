@@ -11,9 +11,8 @@
 //        `body` holds CEG's own summary, not the outlet's text.
 
 export const publicationTypes = [
-  { slug: "latest-analysis", label: "Latest analysis", singular: "Analysis" },
-  { slug: "briefs-reports", label: "Briefs and reports", singular: "Brief" },
   { slug: "journals-articles", label: "Journals and articles", singular: "Article" },
+  { slug: "briefs-reports", label: "Briefs and reports", singular: "Brief" },
   { slug: "podcasts", label: "Podcasts", singular: "Podcast" },
 ];
 
@@ -51,6 +50,23 @@ export const publications = [
       "As India overtakes Japan to become the world's fourth-largest economy, the article takes up a question often raised in public debate: is India's growth inclusive, and should the country do more to reduce inequality?",
       "It weighs the evidence from several sources, including consumption-based Gini estimates in the Economic Survey, long-run World Bank data and independent studies, and explains why experts disagree about what those numbers capture.",
       "It argues that inequality cannot be wished away in any economy, and that the practical test for policy is whether growth keeps widening opportunity for those at the bottom.",
+    ],
+  },
+  {
+    slug: "india-isnt-using-indus-water",
+    title: "India isn't using Indus water—it can solve irrigation problems, generate hydropower",
+    type: "journals-articles",
+    area: "strategic-affairs-defence-technology",
+    date: "2025-05-29",
+    authors: ["Akshay Nayak", "Vishal Mishra"],
+    image: "pubIndus",
+    pdf: null,
+    source: { outlet: "ThePrint", url: "https://theprint.in/opinion/indus-water-irrigation-problems-generate-hydropower-india/2640783/" },
+    summary: "India does not use all the water it is entitled to under the Indus Waters Treaty. Before treating the Indus as a strategic tool, it needs the storage and canals to use its own share.",
+    body: [
+      "With the Indus Waters Treaty held in abeyance after the Pahalgam attack, the authors set aside the rhetoric and look at what India can actually do from the standpoint of river engineering and hydraulics.",
+      "They show that India does not yet use all the water allocated to it from the eastern rivers, and that on the western rivers it has neither the storage nor the infrastructure to control the flow. Building large dams in the Himalaya is costly, slow and carries real risks, though the Tehri Dam shows the capability exists.",
+      "Their recommendation is practical: add storage and lift canals on the eastern rivers to irrigate more of Punjab, Haryana and Rajasthan, keep building hydropower on the western rivers within the treaty's terms, and press for a larger share of water if the treaty is renegotiated. They also caution against a false equivalence with China's position on the Brahmaputra.",
     ],
   },
   {

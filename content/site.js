@@ -9,9 +9,9 @@ export const site = {
   url: "https://www.example.org", // placeholder
 
   contact: {
-    email: "info@example.org", // placeholder
+    email: "contact@cegonline.in",
     phone: "", // placeholder: add when available
-    addressLines: ["Office address to be added", "New Delhi, India"], // placeholder
+    addressLines: ["C-Block, Sector-44", "Noida, Uttar Pradesh", "India 201301"],
   },
 
   // icon: a key from components/SocialLinks.js

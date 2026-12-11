@@ -9,12 +9,8 @@ export default function PersonCard({ person }) {
         <h3 className="person-card__name">{person.name}</h3>
         <p className="person-card__role">
           {person.role}
-          {person.lead && (
-            <>
-              <br />
-              Lead, {person.lead}
-            </>
-          )}
+          {person.role && person.lead && <br />}
+          {person.lead && <>Lead, {person.lead}</>}
         </p>
       </div>
     </Link>

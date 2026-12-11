@@ -12,7 +12,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const person = await getPerson(slug);
-  return person ? { title: person.name, description: `${person.name}, ${person.role} at the Centre for Economic Growth.` } : {};
+  return person ? { title: person.name, description: `${person.name}, ${person.role ?? `Lead, ${person.lead}`} at the Centre for Economic Growth.` } : {};
 }
 
 export default async function PersonPage({ params }) {
@@ -21,7 +21,7 @@ export default async function PersonPage({ params }) {
   if (!person) notFound();
 
   const areas = (await getResearchAreas()).filter((area) => person.areas.includes(area.slug));
-  const role = person.lead ? `${person.role}. Lead, ${person.lead}` : person.role;
+  const role = [person.role, person.lead && `Lead, ${person.lead}`].filter(Boolean).join(". ");
 
   return (
     <>

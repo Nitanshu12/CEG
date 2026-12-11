@@ -34,11 +34,10 @@ export const mainNav = [
   {
     label: "Publications",
     href: "/publications",
-    blurb: "Analysis, briefs, reports, journal articles and podcasts from CEG researchers.",
+    blurb: "Journal articles, briefs, reports and podcasts from CEG researchers.",
     children: [
-      { label: "Latest analysis", href: "/publications?type=latest-analysis" },
-      { label: "Briefs and reports", href: "/publications?type=briefs-reports" },
       { label: "Journals and articles", href: "/publications?type=journals-articles" },
+      { label: "Briefs and reports", href: "/publications?type=briefs-reports" },
       { label: "Podcasts", href: "/publications?type=podcasts" },
     ],
   },

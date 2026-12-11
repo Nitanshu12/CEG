@@ -1,11 +1,14 @@
 // The eight research areas. Titles and descriptions are from "CEG Website.pdf".
 // `summary` is the description's first sentence (used on cards and as the
 // page lead). `image` is a key from content/images.js; leave it null to show
-// the area name in type instead of a photo.
+// the area name in type instead of a photo. `color` is the area's colour in
+// the sliding strip on the homepage (shown on hover); keep it dark enough for
+// white text.
 
 export const researchAreas = [
   {
     slug: "strategic-affairs-defence-technology",
+    color: "#2F5DA8",
     title: "Strategic Affairs & Defence Technology",
     shortTitle: "Defence",
     image: "areaDefence",
@@ -16,6 +19,7 @@ export const researchAreas = [
   },
   {
     slug: "ai-frontier-technologies",
+    color: "#6D4BC3",
     title: "AI & Frontier Technologies",
     shortTitle: "AI",
     image: "areaAi",
@@ -26,6 +30,7 @@ export const researchAreas = [
   },
   {
     slug: "energy-mobility-transition",
+    color: "#B7791F",
     title: "Energy & Mobility Transition",
     shortTitle: "Energy",
     image: "areaEnergy",
@@ -36,6 +41,7 @@ export const researchAreas = [
   },
   {
     slug: "climate-environment",
+    color: "#2E8B57",
     title: "Climate & Environment",
     shortTitle: "Climate",
     image: "areaClimate",
@@ -46,6 +52,7 @@ export const researchAreas = [
   },
   {
     slug: "cities-urban-resilience",
+    color: "#C75B2A",
     title: "Cities & Urban Resilience",
     shortTitle: "Cities",
     image: "areaCities",
@@ -56,6 +63,7 @@ export const researchAreas = [
   },
   {
     slug: "economic-strategy-growth",
+    color: "#B3263B",
     title: "Economic Strategy & Growth",
     shortTitle: "Economy",
     image: "areaEconomy",
@@ -66,6 +74,7 @@ export const researchAreas = [
   },
   {
     slug: "critical-minerals-supply-chains",
+    color: "#8A6A3E",
     title: "Critical Minerals & Resilient Supply Chains",
     shortTitle: "Minerals",
     image: "areaMinerals",
@@ -76,6 +85,7 @@ export const researchAreas = [
   },
   {
     slug: "future-of-work-human-capital",
+    color: "#0F8293",
     title: "Future of Work & Human Capital",
     shortTitle: "Work",
     image: "areaWork",

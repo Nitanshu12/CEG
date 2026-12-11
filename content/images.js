@@ -41,6 +41,11 @@ export const images = {
     position: "50% 35%",
     credit: { author: "Aakash Goel", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/PzhuGj9T_Ms" },
   },
+  pubIndus: {
+    src: "/images/publications/indus.jpg",
+    alt: "The Indus river winding through a mountain valley",
+    credit: { author: "Shreya Kollipara", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/SN6aD7sqzD4" },
+  },
   pubManufacturing: {
     src: "/images/publications/manufacturing.jpg",
     alt: "Workers operating a large industrial machine together",
@@ -97,6 +102,11 @@ export const images = {
   // For a landscape photo the frame is filled top to bottom, so only the
   // first `position` value (left-right) has an effect; use zoomOrigin's
   // second value to show more of the top (lower %) or bottom (higher %).
+  shauryaDoval: {
+    src: "/images/people/shaurya-doval.jpg",
+    alt: "Portrait of Shaurya Doval",
+    position: "50% 30%",
+  },
   akshayNayak: {
     src: "/images/people/akshay-nayak.jpg",
     alt: "Portrait of Akshay Nayak",

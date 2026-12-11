@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LuChevronDown, LuMenu, LuSearch, LuX } from "react-icons/lu";
+import { LuChevronDown, LuMenu, LuX } from "react-icons/lu";
 
 // The main menu. On wide screens the dropdown panels open on hover and on
 // keyboard focus (CSS only, see styles/layout.css). On narrow screens the
@@ -56,9 +56,6 @@ export default function MainNav({ items }) {
       </nav>
 
       <div className="header-tools">
-        <Link className="icon-button" href="/publications" aria-label="Search publications">
-          <LuSearch aria-hidden="true" />
-        </Link>
         <button className="icon-button menu-button" type="button" aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
           {open ? <LuX aria-hidden="true" /> : <LuMenu aria-hidden="true" />}
         </button>
