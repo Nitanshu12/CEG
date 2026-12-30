@@ -12,7 +12,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHeader title="Contact us" lead="For research collaboration, events, media or general questions, write to us." />
+      <PageHeader title="Contact us" />
       <section className="section section--tight">
         <div className="container contact">
           <ContactForm />

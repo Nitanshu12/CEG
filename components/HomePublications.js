@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Media from "./Media";
+import PodcastLink from "./PodcastLink";
 import PublicationCard from "./PublicationCard";
 import PublicationMeta from "./PublicationMeta";
 
@@ -33,10 +34,17 @@ export default function HomePublications({ publications, types, areas }) {
       </div>
 
       <div className="home-pubs">
-        {lead ? (
+        {type === "podcasts" && lead ? (
+          <div className="home-pubs__episodes">
+            {visible.map((episode) => (
+              <PublicationCard key={episode.slug} publication={episode} typeLabel={typeLabel(episode.type)} />
+            ))}
+          </div>
+        ) : lead ? (
           <div>
           <article className="home-lead">
-            <Media image={lead.image} label={areaLabel(lead.area)} shape="wide" sizes="(min-width: 60rem) 60vw, 100vw" />
+            {lead.type === "podcasts" ? <PodcastLink publication={lead} /> :
+              <Media image={lead.homeImage} label={areaLabel(lead.area)} shape="wide" sizes="(min-width: 60rem) 60vw, 100vw" />}
             <div className="home-lead__panel">
               <h3>
                 <Link href={`/publications/${lead.slug}`}>{lead.title}</Link>
@@ -49,7 +57,7 @@ export default function HomePublications({ publications, types, areas }) {
           {cards.length > 0 && (
             <div className="home-pubs__cards">
               {cards.map((publication) => (
-                <PublicationCard publication={publication} typeLabel={typeLabel(publication.type)} areaLabel={areaLabel(publication.area)} showSummary={false} shape={null} sizes="(min-width: 60rem) 30vw, 100vw" key={publication.slug} />
+                <PublicationCard publication={publication} typeLabel={typeLabel(publication.type)} areaLabel={areaLabel(publication.area)} image={publication.homeImage} showSummary={false} shape={null} sizes="(min-width: 60rem) 30vw, 100vw" key={publication.slug} />
               ))}
             </div>
           )}

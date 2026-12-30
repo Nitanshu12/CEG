@@ -16,7 +16,7 @@ export default function SocialLinks({ links }) {
         const Icon = icons[link.icon];
         return (
           <li key={link.label}>
-            <a href={link.href} aria-label={`CEG on ${link.label}`}>
+            <a href={link.href} aria-label={link.icon === "x" ? "X home" : `CEG on ${link.label}`}>
               {Icon ? <Icon aria-hidden="true" /> : link.label}
             </a>
           </li>

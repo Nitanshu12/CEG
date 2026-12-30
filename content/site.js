@@ -5,7 +5,7 @@ export const site = {
   shortName: "CEG",
   tagline: "Prioritising Policy Praxis",
   description:
-    "Centre for Economic Growth (CEG) is an independent policy think tank advancing India's national interest through evidence based research, constructive advocacy and high-quality policy dialogue.",
+    "Centre for Economic Growth (CEG) is an independent policy think tank studying AI and frontier technologies, energy transition and sovereignty, and advanced manufacturing, with a special focus on the Indian Himalayan region.",
   url: "https://www.example.org", // placeholder
 
   contact: {
@@ -17,7 +17,7 @@ export const site = {
   // icon: a key from components/SocialLinks.js
   social: [
     { label: "LinkedIn", href: "#", icon: "linkedin" }, // placeholder links
-    { label: "X", href: "#", icon: "x" },
+    { label: "X", href: "https://x.com/home?lang=en", icon: "x" },
     { label: "YouTube", href: "#", icon: "youtube" },
     { label: "Instagram", href: "#", icon: "instagram" },
   ],

@@ -4,7 +4,7 @@ import PageHeader from "@/components/PageHeader";
 export default function NotFound() {
   return (
     <>
-      <PageHeader title="Page not found" lead="The page you were looking for has moved or does not exist." />
+      <PageHeader title="Page not found" />
       <section className="section section--tight">
         <div className="container actions">
           <Link className="btn btn--primary" href="/">

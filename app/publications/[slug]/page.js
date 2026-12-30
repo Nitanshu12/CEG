@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { LuArrowUpRight, LuDownload } from "react-icons/lu";
 import PageHeader from "@/components/PageHeader";
 import Media from "@/components/Media";
+import PodcastLink from "@/components/PodcastLink";
 import PublicationCard from "@/components/PublicationCard";
 import PublicationMeta from "@/components/PublicationMeta";
 import { formatDateOrdinal } from "@/lib/format";
@@ -24,13 +25,32 @@ export default async function PublicationPage({ params }) {
   const publication = await getPublication(slug);
   if (!publication) notFound();
 
-  const [types, area, sameArea] = await Promise.all([getPublicationTypes(), getResearchArea(publication.area), getPublications({ area: publication.area })]);
+  if (publication.type === "podcasts") {
+    return (
+      <>
+        <PageHeader title={publication.title} trail={[{ label: "Podcasts", href: "/publications?type=podcasts" }]}>
+          <PublicationMeta publication={publication} typeLabel="Podcast" />
+        </PageHeader>
+        <section className="section section--tight">
+          <div className="container article">
+            <PodcastLink publication={publication} />
+            <div className="prose">
+              <p>{publication.summary}</p>
+              <Link className="link" href="/publications?type=podcasts">All podcasts</Link>
+            </div>
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  const [types, area, sameArea] = await Promise.all([getPublicationTypes(), getResearchArea(publication.area), publication.area ? getPublications({ area: publication.area }) : []]);
   const typeLabel = (typeSlug) => types.find((type) => type.slug === typeSlug)?.singular;
   const related = sameArea.filter((item) => item.slug !== publication.slug).slice(0, 3);
 
   return (
     <>
-      <PageHeader title={publication.title} lead={publication.summary} trail={[{ label: "Publications", href: "/publications" }]}>
+      <PageHeader title={publication.title} trail={[{ label: "Publications", href: "/publications" }]}>
         <PublicationMeta publication={publication} typeLabel={typeLabel(publication.type)} />
       </PageHeader>
 

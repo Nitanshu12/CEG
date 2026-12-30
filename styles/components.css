@@ -165,3 +165,10 @@ a.chip:hover { border-color: var(--color-ink); }
 
 /* "This article was published in …" at the foot of work published elsewhere */
 .prose .source-note { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-weight: 700; }
+
+/* Direct links to podcast episodes */
+.podcast-link { display: grid; align-content: center; justify-items: start; gap: var(--space-md); min-height: 13rem; padding: var(--space-lg); background: var(--color-ink); color: var(--color-on-ink); text-decoration: none; font: 600 var(--text-xl)/1.2 var(--font-display); border-top: var(--rule-bar) solid var(--color-highlight); }
+.podcast-link__icon { width: 2.5rem; height: 2.5rem; color: var(--color-highlight); }
+.podcast-link__action { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-md); color: var(--color-on-ink-accent); }
+.podcast-link:hover .podcast-link__action { text-decoration: underline; }
+.home-lead .podcast-link { min-height: 21rem; padding: var(--space-xl) var(--space-xl) calc(var(--space-xl) + var(--space-3xl)); }

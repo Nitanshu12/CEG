@@ -30,7 +30,7 @@ export default function PublicationsExplorer({ publications, types, areas }) {
     if (type !== "all" && item.type !== type) return false;
     if (area !== "all" && item.area !== area) return false;
     if (!words) return true;
-    const text = [item.title, item.summary, item.authors.join(" "), areaTitle(item.area)?.title].join(" ").toLowerCase();
+    const text = [item.title, item.summary, item.source?.outlet, item.authors.join(" "), areaTitle(item.area)?.title].join(" ").toLowerCase();
     return text.includes(words);
   });
 

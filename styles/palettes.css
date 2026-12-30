@@ -17,6 +17,8 @@
  *   aubergine-teal Aubergine and teal: deep plum, teal buttons. Distinctive and contemporary.
  *   espresso-teal  Espresso and teal: dark brown, teal buttons, warm paper. Warm and grounded.
  *   olive-rust     Olive and rust: dark olive, rust buttons. Earthy, sustainability-minded.
+ *   grey-mustard   Grey and mustard: slate grey, mustard buttons with dark text. Modern and warm.
+ *   blue-mustard   Blue and mustard: deep royal blue, mustard buttons with dark text. Bold and confident.
  *
  * To fine-tune a colour, edit its value in the block for the palette in
  * use. Any CSS colour works: #0B3B3E, rgb(...), hsl(...). Keep text
@@ -233,3 +235,50 @@
   --color-highlight: #D2AA55;       /* thin gold-style rules, used sparingly */
   --color-focus: var(--color-accent);
 }
+
+/* Grey and mustard: slate grey, mustard buttons. Mustard is light, so text
+   on mustard buttons is dark; mustard text on white uses the deeper shade. */
+:root[data-palette="grey-mustard"] {
+  --color-paper: #FBFBFA;           /* page background */
+  --color-paper-2: #F1F1EF;         /* soft bands and panels */
+  --color-paper-3: #E2E2DF;         /* image loading wash, portrait tiles */
+  --color-ink: #3B4048;             /* main brand colour: headings, top bar, grey bands, footer */
+  --color-ink-2: #2F333A;           /* body text */
+  --color-muted: #5C6169;           /* captions, dates, labels */
+  --color-rule: #DEDEDA;            /* thin dividing lines */
+  --color-rule-2: #3B4048;          /* firm lines under headings */
+  --color-accent: #D4A21C;          /* buttons, active tabs, link underlines */
+  --color-accent-2: #8A6608;        /* button hover; type labels such as "Article" */
+  --color-accent-ink: #1F1A0C;      /* text on accent buttons */
+  --color-on-ink: #F7F7F5;          /* headings on the brand colour */
+  --color-on-ink-muted: #D0D3D8;    /* body text on the brand colour */
+  --color-on-ink-rule: #565C66;     /* lines on the brand colour */
+  --color-on-ink-accent: #F2C94C;   /* accent text on the brand colour */
+  --color-highlight: #D4A21C;       /* thin rules, used sparingly */
+  --color-focus: #8A6608;
+}
+
+/* Blue and mustard: deep royal blue, mustard buttons (dark text on them). */
+:root[data-palette="blue-mustard"] {
+  --color-paper: #FBFBFD;           /* page background */
+  --color-paper-2: #F0F3F9;         /* soft bands and panels */
+  --color-paper-3: #E0E6F0;         /* image loading wash, portrait tiles */
+  --color-ink: #173A73;             /* main brand colour: headings, top bar, blue bands, footer */
+  --color-ink-2: #22304A;           /* body text */
+  --color-muted: #55607A;           /* captions, dates, labels */
+  --color-rule: #DDE3EC;            /* thin dividing lines */
+  --color-rule-2: #173A73;          /* firm lines under headings */
+  --color-accent: #D4A21C;          /* buttons, active tabs, link underlines */
+  --color-accent-2: #8A6608;        /* button hover; type labels such as "Article" */
+  --color-accent-ink: #1F1A0C;      /* text on accent buttons */
+  --color-on-ink: #F7F9FC;          /* headings on the brand colour */
+  --color-on-ink-muted: #C9D4E8;    /* body text on the brand colour */
+  --color-on-ink-rule: #2E5291;     /* lines on the brand colour */
+  --color-on-ink-accent: #F2C94C;   /* accent text on the brand colour */
+  --color-highlight: #D4A21C;       /* thin rules, used sparingly */
+  --color-focus: #8A6608;
+}
+
+/* The mustard palettes: the darker hover shade takes light text. */
+:root[data-palette="grey-mustard"] .btn--primary:hover,
+:root[data-palette="blue-mustard"] .btn--primary:hover { color: var(--color-on-ink); }

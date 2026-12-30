@@ -2,8 +2,8 @@ import Link from "next/link";
 
 // The band at the top of every inner page.
 // trail: [{ label, href }] for the breadcrumb (Home is added automatically)
-// children: optional extra content under the lead (a meta line, buttons)
-export default function PageHeader({ title, lead, trail = [], children }) {
+// children: optional extra content under the title (a meta line, buttons)
+export default function PageHeader({ title, trail = [], children }) {
   return (
     <div className="page-header">
       <div className="container">
@@ -20,7 +20,6 @@ export default function PageHeader({ title, lead, trail = [], children }) {
           </ol>
         </nav>
         <h1>{title}</h1>
-        {lead && <p className="lead">{lead}</p>}
         {children}
       </div>
     </div>

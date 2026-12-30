@@ -17,7 +17,7 @@ export default async function PublicationsPage() {
 
   return (
     <>
-      <PageHeader title="Publications" lead="Journal articles, briefs, reports and podcasts from CEG researchers." />
+      <PageHeader title="Publications" />
       <section className="section section--tight">
         <div className="container">
           {/* Suspense is required because the explorer reads the page URL */}

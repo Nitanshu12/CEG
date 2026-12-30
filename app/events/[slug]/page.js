@@ -32,7 +32,7 @@ export default async function EventPage({ params }) {
 
   return (
     <>
-      <PageHeader title={event.title} lead={event.summary ?? undefined} trail={[{ label: "Events", href: "/events" }]}>
+      <PageHeader title={event.title} trail={[{ label: "Events", href: "/events" }]}>
         <ul className="meta">
           {event.format && <li className="meta__type">{event.format}</li>}
           {event.date && (

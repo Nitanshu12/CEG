@@ -1,3 +1,5 @@
+import { researchAreas } from "./research-areas";
+
 // Main menu. Each item may have `children` (the dropdown links) and a
 // `blurb` shown beside them in the dropdown panel.
 
@@ -11,7 +13,7 @@ export const mainNav = [
       { label: "Who we are", href: "/about#who-we-are" },
       { label: "Vision and mission", href: "/about#vision-mission" },
       { label: "Our focus areas", href: "/about#focus-areas" },
-      { label: "Guiding principles", href: "/about#guiding-principles" },
+      { label: "Our Objectives", href: "/about#objectives" },
       { label: "Work with us", href: "/work-with-us" },
       { label: "Contact us", href: "/contact" },
     ],
@@ -19,17 +21,8 @@ export const mainNav = [
   {
     label: "Research",
     href: "/research",
-    blurb: "Eight areas of research on the questions that will define India's road to 2047.",
-    children: [
-      { label: "Strategic Affairs & Defence Technology", href: "/research/strategic-affairs-defence-technology" },
-      { label: "AI & Frontier Technologies", href: "/research/ai-frontier-technologies" },
-      { label: "Energy & Mobility Transition", href: "/research/energy-mobility-transition" },
-      { label: "Climate & Environment", href: "/research/climate-environment" },
-      { label: "Cities & Urban Resilience", href: "/research/cities-urban-resilience" },
-      { label: "Economic Strategy & Growth", href: "/research/economic-strategy-growth" },
-      { label: "Critical Minerals & Resilient Supply Chains", href: "/research/critical-minerals-supply-chains" },
-      { label: "Future of Work & Human Capital", href: "/research/future-of-work-human-capital" },
-    ],
+    blurb: "Three areas of research on the questions that will define India's road to 2047.",
+    children: researchAreas.map(({ title, slug }) => ({ label: title, href: `/research/${slug}` })),
   },
   {
     label: "Publications",
@@ -55,7 +48,7 @@ export const footerNav = [
     links: [
       { label: "Who we are", href: "/about#who-we-are" },
       { label: "Vision and mission", href: "/about#vision-mission" },
-      { label: "Guiding principles", href: "/about#guiding-principles" },
+      { label: "Our Objectives", href: "/about#objectives" },
       { label: "People", href: "/people" },
       { label: "Work with us", href: "/work-with-us" },
     ],

@@ -1,13 +1,16 @@
 import Link from "next/link";
 import Media from "./Media";
+import PodcastLink from "./PodcastLink";
 import PublicationMeta from "./PublicationMeta";
 
 // A publication as a card: picture, title, meta line and (optionally) summary.
-// `areaLabel` is shown in type when the publication has no picture.
-export default function PublicationCard({ publication, typeLabel, areaLabel, showSummary = true, shape = "wide", sizes }) {
+// Cards without dedicated artwork use the research area as a label.
+export default function PublicationCard({ publication, image, typeLabel, areaLabel, showSummary = true, shape = "wide", sizes }) {
   return (
     <article className="pub-card">
-      <Media image={publication.image} label={areaLabel} shape={shape} sizes={sizes} />
+      {publication.type === "podcasts" ? <PodcastLink publication={publication} /> : image ? <Media image={image} label={areaLabel} shape={shape} sizes={sizes} /> : (
+        areaLabel && <p className="meta"><span className="meta__type">{areaLabel}</span></p>
+      )}
       <h3 className="pub-card__title">
         <Link href={`/publications/${publication.slug}`}>{publication.title}</Link>
       </h3>

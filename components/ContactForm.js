@@ -57,7 +57,7 @@ export default function ContactForm() {
           <option>Research collaboration</option>
           <option>Events and speaking</option>
           <option>Media</option>
-          <option>Careers and internships</option>
+          <option>Fellowships and careers</option>
         </select>
       </div>
       <div className="field field--full">

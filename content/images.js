@@ -7,20 +7,37 @@
 // When CEG's own photos replace them, remove the `credit` field.
 
 export const images = {
-  readingRoom: {
-    src: "/images/reading-room.jpg",
-    alt: "A two-storey reading room with wooden galleries and rows of desks",
-    credit: { author: "Villy Fink Isaksen", licence: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Statsbiblioteket_l%C3%A6sesalen-2.jpg" },
+  secretariat: {
+    src: "/images/areas/secretariat.webp",
+    alt: "The Secretariat buildings in New Delhi reflected in water",
+    credit: { author: "Zoshua Colah", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/hcE6HEtaQAE" },
   },
-  studyHall: {
-    src: "/images/study-hall.jpg",
-    alt: "A reading room with long tables and chandeliers",
-    credit: { author: "Guywelch2000", licence: "CC BY 4.0", href: "https://commons.wikimedia.org/wiki/File:Suzzallo_Reading_Room_University_of_Washington_restoration_Seattle_Washington_2026.jpg" },
+  wind: {
+    src: "/images/areas/wind.webp",
+    alt: "Wind turbines above a tree-lined road in soft morning haze",
+    position: "50% 75%",
+    credit: { author: "Milin John", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/RSvAM0JqQyo" },
+  },
+  tower: {
+    src: "/images/areas/tower.webp",
+    alt: "Looking up through the steel lattice of a transmission tower",
+    credit: { author: "Ram K Gupta", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/qsksyG80v60" },
+  },
+  // Additional photographs in the homepage film.
+  processor: {
+    src: "/video/sectors.mp4#processor",
+    alt: "Processor contacts in the homepage film",
+    credit: { author: "Thorium", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/lD1nt9ePX0s" },
+  },
+  factory: {
+    src: "/video/sectors.mp4#factory",
+    alt: "Automotive components factory in the homepage film",
+    credit: { author: "MGR P", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/HNLlzPGbTBM" },
   },
 
   // Publications (Unsplash)
   pubCleanEnergy: {
-    src: "/images/publications/clean-energy.jpg",
+    src: "/images/areas/turbines.webp",
     alt: "Wind turbines on a ridge below misty hills",
     credit: { author: "Milin John", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/DsFQmrSy_9o" },
   },
@@ -46,54 +63,22 @@ export const images = {
     alt: "The Indus river winding through a mountain valley",
     credit: { author: "Shreya Kollipara", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/SN6aD7sqzD4" },
   },
-  pubManufacturing: {
-    src: "/images/publications/manufacturing.jpg",
+  metalwork: {
+    src: "/images/areas/metalwork.webp",
     alt: "Workers operating a large industrial machine together",
     credit: { author: "Zoshua Colah", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/V7BRdLkbzpY" },
   },
 
   // Research areas (Unsplash)
-  areaDefence: {
-    src: "/images/areas/defence.jpg",
-    alt: "An Indian Air Force Tejas fighter on the runway",
-    position: "60% 60%",
-    credit: { author: "Anil Sharma", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/Kpa7d_60QlU" },
-  },
   areaAi: {
     src: "/images/areas/ai.jpg",
     alt: "An aisle between rows of server racks in a data centre",
     credit: { author: "İsmail Enes Ayhan", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/lVZjvw-u9V8" },
   },
   areaEnergy: {
-    src: "/images/areas/energy.jpg",
+    src: "/video/sectors.jpg",
     alt: "Rows of solar panels across a green field, seen from above",
     credit: { author: "Andreas Gücklhorn", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/Ilpf2eUPpUE" },
-  },
-  areaClimate: {
-    src: "/images/areas/climate.jpg",
-    alt: "People cycling and riding through a flooded city street in India",
-    credit: { author: "Dibakar Roy", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/P7Z3HwNWPeQ" },
-  },
-  areaCities: {
-    src: "/images/areas/cities.jpg",
-    alt: "New high-rise towers above older low-rise housing in Byculla, Mumbai",
-    position: "50% 40%",
-    credit: { author: "Zoshua Colah", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/c-SR4nV6czM" },
-  },
-  areaEconomy: {
-    src: "/images/areas/economy.jpg",
-    alt: "Cranes loading a container ship at a busy port at dusk",
-    credit: { author: "Timelab", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/yx20mpDyr2I" },
-  },
-  areaMinerals: {
-    src: "/images/areas/minerals.jpg",
-    alt: "Terraced walls of a large open-pit mine, seen from above",
-    credit: { author: "Chenyue Huang", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/dBezr2Cy8j8" },
-  },
-  areaWork: {
-    src: "/images/areas/work.jpg",
-    alt: "Workers at their stations on a garment factory floor",
-    credit: { author: "EqualStock", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/Mv4gduCPx5Q" },
   },
 
   // People. CEG's own photos, so no credit line.
@@ -149,13 +134,6 @@ export const images = {
     position: "50% 58%",
     zoom: 1.5,
     zoomOrigin: "50% 38%",
-  },
-  pranaySingh: {
-    src: "/images/people/pranay-singh.jpg",
-    alt: "Portrait of Pranay Singh",
-    position: "54% 50%",
-    zoom: 1.25,
-    zoomOrigin: "50% 23%",
   },
   nishantSingh: {
     src: "/images/people/nishant-singh.jpg",

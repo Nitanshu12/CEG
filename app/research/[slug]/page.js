@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
-import Media from "@/components/Media";
 import PublicationCard from "@/components/PublicationCard";
 import PersonCard from "@/components/PersonCard";
 import { getPeopleByArea, getPublications, getPublicationTypes, getResearchArea, getResearchAreas } from "@/lib/content";
@@ -27,14 +26,14 @@ export default async function ResearchAreaPage({ params }) {
 
   return (
     <>
-      <PageHeader title={area.title} lead={area.summary} trail={[{ label: "Research", href: "/research" }]} />
+      <PageHeader title={area.title} trail={[{ label: "Research", href: "/research" }]} />
 
       <section className="section section--tight">
         <div className="container">
-          <Media image={area.image} label={area.shortTitle} shape="banner" sizes="100vw" priority />
           <div className="area-intro">
             <div className="prose">
-              <p>{area.description}</p>
+              <p>{area.summary}</p>
+              {area.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </div>
         </div>

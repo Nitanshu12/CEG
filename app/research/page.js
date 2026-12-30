@@ -1,26 +1,28 @@
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
-import Media from "@/components/Media";
 import { getAbout, getResearchAreas } from "@/lib/content";
 
 export const metadata = {
   title: "Research",
-  description: "CEG's research and advocacy is organised around eight areas.",
+  description: "Explore CEG’s research on AI and frontier technologies, energy transition and sovereignty, and advanced manufacturing.",
 };
 
 export default async function ResearchPage() {
-  const about = await getAbout();
-  const areas = await getResearchAreas();
+  const [about, areas] = await Promise.all([getAbout(), getResearchAreas()]);
 
   return (
     <>
-      <PageHeader title="Research" lead={about.focusAreas.text} />
+      <PageHeader title="Research" />
 
       <section className="section section--tight">
         <div className="container">
+          <div className="research-intro prose">
+            <h2>{about.focusAreas.title}</h2>
+            <p>{about.focusAreas.text}</p>
+          </div>
           {areas.map((area, index) => (
             <article className="area-card" key={area.slug}>
-              <Media image={area.image} label={area.shortTitle} sizes="(min-width: 60rem) 40vw, 100vw" priority={index === 0} />
+              <span className="area-card__index" aria-hidden="true">0{index + 1}</span>
               <div>
                 <h2>
                   <Link href={`/research/${area.slug}`}>{area.title}</Link>

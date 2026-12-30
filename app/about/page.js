@@ -5,7 +5,7 @@ import { getAbout, getResearchAreas } from "@/lib/content";
 
 export const metadata = {
   title: "About us",
-  description: "Who we are, our vision and mission, focus areas and guiding principles.",
+  description: "Who we are, our vision and mission, focus areas and objectives.",
 };
 
 // The links in the side menu; each `id` matches a section below.
@@ -13,7 +13,7 @@ const sections = [
   { id: "who-we-are", label: "Who we are" },
   { id: "vision-mission", label: "Vision and mission" },
   { id: "focus-areas", label: "Our focus areas" },
-  { id: "guiding-principles", label: "Guiding principles" },
+  { id: "objectives", label: "Our Objectives" },
 ];
 
 export default async function AboutPage() {
@@ -22,7 +22,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHeader title="About CEG" lead="An independent policy think tank committed to advancing India's national interest." />
+      <PageHeader title="About CEG" />
 
       <section className="section section--tight">
         <div className="container about">
@@ -48,7 +48,7 @@ export default async function AboutPage() {
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <Media image="readingRoom" shape="banner" sizes="(min-width: 60rem) 70vw, 100vw" priority />
+              <Media image="secretariat" shape="banner" sizes="(min-width: 60rem) 70vw, 100vw" priority />
             </section>
 
             <section className="about__section" id="vision-mission">
@@ -67,7 +67,7 @@ export default async function AboutPage() {
 
             <section className="about__section" id="focus-areas">
               <h2>{about.focusAreas.title}</h2>
-              <p className="lead">{about.focusAreas.text}</p>
+              <div className="prose"><p>{about.focusAreas.text}</p></div>
               <ul className="focus-list">
                 {areas.map((area) => (
                   <li key={area.slug}>
@@ -79,13 +79,10 @@ export default async function AboutPage() {
               </ul>
             </section>
 
-            <section className="about__section" id="guiding-principles">
-              <h2>{about.principles.title}</h2>
-              <div className="prose">
-                <p>{about.principles.text}</p>
-              </div>
+            <section className="about__section" id="objectives">
+              <h2>{about.objectives.title}</h2>
               <div className="principle-grid">
-                {about.principles.items.map((item) => (
+                {about.objectives.items.map((item) => (
                   <div key={item.title}>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>

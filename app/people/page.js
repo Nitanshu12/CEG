@@ -12,7 +12,7 @@ export default async function PeoplePage() {
 
   return (
     <>
-      <PageHeader title="People" lead="Academicians, technologists, industry leaders, former officials and policymakers on a common platform." />
+      <PageHeader title="People" />
       <section className="section section--tight">
         <div className="container">
           {groups.map((group) => (
@@ -20,7 +20,7 @@ export default async function PeoplePage() {
               <h2>{group.title}</h2>
               <div className="card-grid card-grid--4">
                 {group.members.map((person) => (
-                  <PersonCard person={person} key={person.slug} />
+                  <PersonCard showPhoto person={person} key={person.slug} />
                 ))}
               </div>
             </section>
