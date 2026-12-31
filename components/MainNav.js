@@ -42,12 +42,6 @@ export default function MainNav({ items }) {
                       </li>
                     ))}
                   </ul>
-                  <div className="nav__blurb">
-                    <p>{item.blurb}</p>
-                    <Link className="link" href={item.href} onClick={close}>
-                      Go to {item.label.toLowerCase()}
-                    </Link>
-                  </div>
                 </div>
               )}
             </li>

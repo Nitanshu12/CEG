@@ -2,7 +2,8 @@
 //
 // type:  a slug from `publicationTypes`
 // area:  a research-area slug from content/research-areas.js, or null for general articles
-// image is reserved for the article. Use homeImage for a homepage photo.
+// image is reserved for the article. Use homeImage for the photo on the
+//        homepage and on the cards of the Publications page.
 // pdf:   a path such as "/reports/my-report.pdf" (file placed in /public),
 //        or null while the file is not ready
 // source (optional): for work first published elsewhere,
@@ -132,6 +133,7 @@ export const publications = [
     area: "advanced-manufacturing",
     date: "2023-10-12",
     authors: ["Shaurya Doval"],
+    homeImage: "pubManufacturing",
     image: null,
     pdf: null,
     source: { outlet: "ThePrint", url: "https://theprint.in/theprint-otc/india-cant-grow-alone-with-services-need-to-revamp-manufacturing-says-shaurya-doval/1800837/" },

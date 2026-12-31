@@ -15,7 +15,7 @@
 .on-ink h2, .on-ink h3 { color: var(--color-on-ink); }
 .on-ink :focus-visible { outline-color: var(--color-on-ink-accent); }
 .on-ink .meta { color: var(--color-on-ink-muted); }
-.on-ink .meta > * + * { border-left-color: var(--color-on-ink-rule); }
+.on-ink .meta > * { border-left-color: var(--color-on-ink-rule); }
 .on-ink .meta__type { color: var(--color-on-ink-accent); }
 .on-ink .btn:not(.btn--primary) { border-color: var(--color-on-ink-muted); color: var(--color-on-ink); }
 .on-ink .btn:not(.btn--primary):hover { background: var(--color-on-ink); color: var(--color-ink); }
@@ -55,8 +55,10 @@ body { color: var(--color-ink-2); }
 
 /* ---------- Meta line: type, area, date ---------- */
 
-.meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-muted); }
-.meta > * + * { padding-left: var(--space-sm); border-left: var(--rule-hair) solid var(--color-rule); }
+/* Every item carries its divider on the left, and the line is pulled left by
+ * the same amount, so the first divider of each row is clipped off. */
+.meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); overflow-x: clip; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-muted); }
+.meta > * { position: relative; left: calc(-1 * (var(--space-sm) + var(--rule-hair))); padding-left: var(--space-sm); border-left: var(--rule-hair) solid var(--color-rule); }
 .meta a { color: inherit; text-decoration: none; }
 .meta a:hover { color: var(--color-accent-2); text-decoration: underline; }
 .meta__type { color: var(--color-accent-2); font-weight: 500; }
@@ -167,8 +169,27 @@ a.chip:hover { border-color: var(--color-ink); }
 .prose .source-note { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-weight: 700; }
 
 /* Direct links to podcast episodes */
-.podcast-link { display: grid; align-content: center; justify-items: start; gap: var(--space-md); min-height: 13rem; padding: var(--space-lg); background: var(--color-ink); color: var(--color-on-ink); text-decoration: none; font: 600 var(--text-xl)/1.2 var(--font-display); border-top: var(--rule-bar) solid var(--color-highlight); }
-.podcast-link__icon { width: 2.5rem; height: 2.5rem; color: var(--color-highlight); }
-.podcast-link__action { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-md); color: var(--color-on-ink-accent); }
+.podcast-link { position: relative; display: grid; align-content: end; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; background: var(--color-ink); color: var(--color-on-ink); text-decoration: none; border-top: var(--rule-bar) solid var(--color-highlight); }
+.podcast-link__thumb { z-index: -2; object-fit: cover; transition: transform 400ms var(--ease-out); }
+.podcast-link::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--color-ink) 85%, transparent), transparent 35%); }
+.podcast-link__play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); transform: translate(-50%, -50%); transition: transform var(--dur-short) var(--ease-out), background var(--dur-short) var(--ease-out); }
+.podcast-link__play svg { width: 1.6rem; height: 1.6rem; margin-left: 3px; fill: currentColor; }
+.podcast-link__caption { display: grid; padding: var(--space-sm) var(--space-md); font: 600 var(--text-sm)/1.2 var(--font-display); }
+.podcast-link__action { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-on-ink-accent); }
+.podcast-link:hover .podcast-link__thumb { transform: scale(1.04); }
+.podcast-link:hover .podcast-link__play { transform: translate(-50%, -50%) scale(1.08); background: var(--color-accent-2); }
 .podcast-link:hover .podcast-link__action { text-decoration: underline; }
-.home-lead .podcast-link { min-height: 21rem; padding: var(--space-xl) var(--space-xl) calc(var(--space-xl) + var(--space-3xl)); }
+.pub-card .podcast-link { aspect-ratio: 3 / 2; } /* same height as the article photos beside it */
+@media (prefers-reduced-motion: reduce) { .podcast-link__thumb, .podcast-link__play { transition: none; } }
+
+/* ---------- Arriving on scroll ----------
+ * Pictures and cards rise a little as they come into view. Pure CSS, tied to
+ * the scroll position: browsers without scroll-driven animations, and
+ * visitors who ask for less motion, simply see the finished page. */
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :is(.home-lead, .home-pubs__list > li, .pub-card, .area-tile, .statement, .event-feature, .principles__mosaic li, .principles__list div, .home-people__row, .cta-panel, .area-card, .person-card, .ways > li, .about .media) { animation: arrive linear backwards; animation-timeline: view(); animation-range: entry 0px entry 180px; }
+  }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(36px); } }

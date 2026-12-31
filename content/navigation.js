@@ -1,14 +1,12 @@
 import { researchAreas } from "./research-areas";
 
-// Main menu. Each item may have `children` (the dropdown links) and a
-// `blurb` shown beside them in the dropdown panel.
+// Main menu. Each item may have `children` (the dropdown links).
 
 export const mainNav = [
   { label: "Home", href: "/" },
   {
     label: "About us",
     href: "/about",
-    blurb: "An independent policy think tank committed to advancing India's national interest.",
     children: [
       { label: "Who we are", href: "/about#who-we-are" },
       { label: "Vision and mission", href: "/about#vision-mission" },
@@ -21,13 +19,11 @@ export const mainNav = [
   {
     label: "Research",
     href: "/research",
-    blurb: "Three areas of research on the questions that will define India's road to 2047.",
     children: researchAreas.map(({ title, slug }) => ({ label: title, href: `/research/${slug}` })),
   },
   {
     label: "Publications",
     href: "/publications",
-    blurb: "Journal articles, briefs, reports and podcasts from CEG researchers.",
     children: [
       { label: "Journals and articles", href: "/publications?type=journals-articles" },
       { label: "Briefs and reports", href: "/publications?type=briefs-reports" },

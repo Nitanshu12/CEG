@@ -1,16 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { LuPlay } from "react-icons/lu";
+import { getImage } from "@/lib/images";
+import { youtubeThumbnail } from "@/lib/youtube";
 import Media from "./Media";
 import PodcastLink from "./PodcastLink";
 import PublicationCard from "./PublicationCard";
 import PublicationMeta from "./PublicationMeta";
 
+const photoOf = (publication) => publication.homeImage ?? publication.image;
+
 // Homepage block: publication-type tabs over the newest publications.
-//   Left:  the lead story (its text panel overlaps the picture), then two
-//          picture cards.
-//   Right: a list of the next five, set lower, and links to browse by area.
+//   Left:  the lead story.
+//   Right: a list with small pictures, the same height as the lead story.
+//   Below: a full-width row of picture cards, when there are enough.
 // Receives its data from the page, so it never touches the content layer.
 export default function HomePublications({ publications, types, areas }) {
   const [type, setType] = useState("all");
@@ -20,8 +26,10 @@ export default function HomePublications({ publications, types, areas }) {
   const areaLabel = (slug) => areas.find((item) => item.slug === slug)?.shortTitle;
   const visible = (type === "all" ? publications : publications.filter((item) => item.type === type)).slice(0, 8);
   const [lead, ...others] = visible;
-  const cards = others.slice(0, 2);
-  const rest = others.slice(2);
+  // With five or more left over, two or three go in the list and three or
+  // four in the row, so the list is never much longer than the lead story.
+  const list = others.length >= 5 ? others.slice(0, Math.min(3, others.length - 3)) : others;
+  const cards = others.slice(list.length);
 
   return (
     <>
@@ -33,67 +41,70 @@ export default function HomePublications({ publications, types, areas }) {
         ))}
       </div>
 
-      <div className="home-pubs">
-        {type === "podcasts" && lead ? (
-          <div className="home-pubs__episodes">
-            {visible.map((episode) => (
-              <PublicationCard key={episode.slug} publication={episode} typeLabel={typeLabel(episode.type)} />
-            ))}
+      {type === "podcasts" && lead ? (
+        <div className="home-pubs__episodes">
+          {visible.map((episode) => (
+            <PublicationCard key={episode.slug} publication={episode} typeLabel={typeLabel(episode.type)} />
+          ))}
+        </div>
+      ) : lead ? (
+        <>
+          <div className="home-pubs">
+            <article className="home-lead" data-podcast={lead.type === "podcasts" || undefined}>
+              {lead.type === "podcasts" ? <PodcastLink publication={lead} /> :
+                <Media image={photoOf(lead)} label={areaLabel(lead.area)} shape="wide" sizes="(min-width: 60rem) 55vw, 100vw" />}
+              <div className="home-lead__panel">
+                <h3>
+                  <Link href={`/publications/${lead.slug}`}>{lead.title}</Link>
+                </h3>
+                <PublicationMeta publication={lead} typeLabel={typeLabel(lead.type)} />
+                <p>{lead.summary}</p>
+              </div>
+            </article>
+
+            {list.length > 0 && (
+              <ul className="home-pubs__list">
+                {list.map((publication) => (
+                  <li key={publication.slug}>
+                    <Thumb publication={publication} />
+                    <div>
+                      <h3 className="row-title">
+                        <Link href={`/publications/${publication.slug}`}>{publication.title}</Link>
+                      </h3>
+                      <PublicationMeta publication={publication} typeLabel={typeLabel(publication.type)} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        ) : lead ? (
-          <div>
-          <article className="home-lead">
-            {lead.type === "podcasts" ? <PodcastLink publication={lead} /> :
-              <Media image={lead.homeImage} label={areaLabel(lead.area)} shape="wide" sizes="(min-width: 60rem) 60vw, 100vw" />}
-            <div className="home-lead__panel">
-              <h3>
-                <Link href={`/publications/${lead.slug}`}>{lead.title}</Link>
-              </h3>
-              <PublicationMeta publication={lead} typeLabel={typeLabel(lead.type)} />
-              <p>{lead.summary}</p>
-            </div>
-          </article>
 
           {cards.length > 0 && (
-            <div className="home-pubs__cards">
+            <div className="home-pubs__cards" style={{ "--cards": cards.length }}>
               {cards.map((publication) => (
-                <PublicationCard publication={publication} typeLabel={typeLabel(publication.type)} areaLabel={areaLabel(publication.area)} image={publication.homeImage} showSummary={false} shape={null} sizes="(min-width: 60rem) 30vw, 100vw" key={publication.slug} />
+                <PublicationCard publication={publication} typeLabel={typeLabel(publication.type)} areaLabel={areaLabel(publication.area)} image={photoOf(publication)} showSummary={false} shape={null} sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 50vw, 100vw" key={publication.slug} />
               ))}
             </div>
           )}
-          </div>
-        ) : (
-          <p className="empty">Nothing of this type has been published yet.</p>
-        )}
-
-        <div className="home-pubs__side">
-          {rest.length > 0 && (
-          <ul className="home-pubs__list">
-            {rest.map((publication) => (
-              <li key={publication.slug}>
-                <h3 className="row-title">
-                  <Link href={`/publications/${publication.slug}`}>{publication.title}</Link>
-                </h3>
-                <PublicationMeta publication={publication} typeLabel={typeLabel(publication.type)} />
-              </li>
-            ))}
-          </ul>
-          )}
-
-          <nav className="home-pubs__browse" aria-labelledby="browse-areas">
-            <h3 id="browse-areas">Browse by research area</h3>
-            <ul className="chips">
-              {areas.map((area) => (
-                <li key={area.slug}>
-                  <Link className="chip" href={`/research/${area.slug}`}>
-                    {area.shortTitle}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </div>
+        </>
+      ) : (
+        <p className="empty">Nothing of this type has been published yet.</p>
+      )}
     </>
+  );
+}
+
+// The small picture in the list: the article's photo, or a podcast's own
+// YouTube thumbnail. Decorative, because the title beside it says it all.
+function Thumb({ publication }) {
+  const podcast = publication.type === "podcasts";
+  const photo = getImage(photoOf(publication));
+  const src = podcast ? youtubeThumbnail(publication.source.url) : photo?.src;
+  if (!src) return null;
+  return (
+    <span className="home-pubs__thumb" aria-hidden="true">
+      <Image src={src} alt="" fill sizes="(min-width: 60rem) 12vw, 33vw" style={{ objectFit: "cover", objectPosition: photo?.position ?? "50% 50%" }} />
+      {podcast && <LuPlay />}
+    </span>
   );
 }

@@ -72,7 +72,7 @@ export default function PublicationsExplorer({ publications, types, areas }) {
       {results.length > 0 ? (
         <div className="card-grid">
           {results.map((publication) => (
-            <PublicationCard publication={publication} typeLabel={typeLabel(publication.type)} areaLabel={areaTitle(publication.area)?.shortTitle} key={publication.slug} />
+            <PublicationCard publication={publication} typeLabel={typeLabel(publication.type)} areaLabel={areaTitle(publication.area)?.shortTitle} image={publication.homeImage ?? publication.image} shape={null} sizes="(min-width: 60rem) 30vw, 100vw" key={publication.slug} />
           ))}
         </div>
       ) : (

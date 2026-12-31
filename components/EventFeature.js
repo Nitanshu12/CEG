@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { LuCalendarDays, LuChevronDown, LuMail } from "react-icons/lu";
+import { LuCalendarDays, LuCalendarPlus, LuChevronDown } from "react-icons/lu";
 import { formatDate } from "@/lib/format";
 import CopyEventLink from "./CopyEventLink";
 
-export default function EventFeature({ event, email }) {
+export default function EventFeature({ event }) {
   const href = `/events/${event.slug}`;
   return (
     <article className="event-feature on-ink">
@@ -24,13 +24,20 @@ export default function EventFeature({ event, email }) {
       <div className="actions">
         {event.registrationUrl ? (
           <a className="btn btn--primary" href={event.registrationUrl}>Register</a>
-        ) : (
-          <a className="btn" href={`mailto:${email}?subject=${encodeURIComponent(event.title)}`}>
-            <LuMail aria-hidden="true" /> Ask about this event
+        ) : null}
+        {/* Opens the visitor's calendar app; needs a date, so it waits until one is set. */}
+        {event.date ? (
+          <a className="btn" href={`${href}/calendar.ics`}>
+            <LuCalendarPlus aria-hidden="true" /> Add to calendar
           </a>
+        ) : (
+          <button className="btn" type="button" disabled aria-describedby={`${event.slug}-cal-note`}>
+            <LuCalendarPlus aria-hidden="true" /> Add to calendar
+          </button>
         )}
         <CopyEventLink href={href} />
       </div>
+      {!event.date && <p className="event-feature__note" id={`${event.slug}-cal-note`}>You can add this to your calendar once the date is announced.</p>}
     </article>
   );
 }

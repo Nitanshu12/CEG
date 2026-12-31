@@ -3,6 +3,7 @@
 // `photo` is a key from content/images.js; while it is null the page shows
 // the person's initials. `areas` are research-area slugs the person leads
 // or contributes to (used on research pages).
+// The site lists fellows alphabetically by name, whatever the order here.
 
 export const peopleGroups = [
   { id: "leadership", title: "Leadership" },

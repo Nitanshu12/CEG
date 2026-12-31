@@ -30,9 +30,9 @@ export default async function ResearchAreaPage({ params }) {
 
       <section className="section section--tight">
         <div className="container">
-          <div className="area-intro">
+          <div className="split-head">
+            <p className="statement__lead">{area.summary}</p>
             <div className="prose">
-              <p>{area.summary}</p>
               {area.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </div>

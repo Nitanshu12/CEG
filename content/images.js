@@ -18,21 +18,51 @@ export const images = {
     position: "50% 75%",
     credit: { author: "Milin John", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/RSvAM0JqQyo" },
   },
-  tower: {
-    src: "/images/areas/tower.webp",
-    alt: "Looking up through the steel lattice of a transmission tower",
-    credit: { author: "Ram K Gupta", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/qsksyG80v60" },
+  // Homepage "Our Objectives": each research area as it plays out in the
+  // Himalayan region, CEG's special focus (see content/research-areas.js).
+  objTechnology: {
+    src: "/images/objectives/hanle-observatory.jpg",
+    alt: "The Himalayan Chandra Telescope dome at the Indian Astronomical Observatory, Hanle, Ladakh",
+    credit: { author: "Alin Dev", licence: "Public domain", href: "https://commons.wikimedia.org/wiki/File:Hanle_observatory.jpg" },
   },
-  // Additional photographs in the homepage film.
-  processor: {
-    src: "/video/sectors.mp4#processor",
-    alt: "Processor contacts in the homepage film",
-    credit: { author: "Thorium", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/lD1nt9ePX0s" },
+  objEnergy: {
+    src: "/images/objectives/tehri-dam.jpg",
+    alt: "Tehri Dam, a hydropower dam in the hills of Uttarakhand",
+    position: "50% 30%",
+    credit: { author: "Charanjeet Dhiman", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/ow3C47lYq44" },
   },
-  factory: {
-    src: "/video/sectors.mp4#factory",
-    alt: "Automotive components factory in the homepage film",
-    credit: { author: "MGR P", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/HNLlzPGbTBM" },
+  objManufacturing: {
+    src: "/images/objectives/darjeeling-tea-factory.jpg",
+    alt: "Processing machinery inside a tea factory in Darjeeling",
+    credit: { author: "Vyacheslav Argenberg", licence: "CC BY 4.0", href: "https://commons.wikimedia.org/wiki/File:Darjeeling,_India,_Darjeeling_tea_factory.jpg" },
+  },
+  objHimalaya: {
+    src: "/images/objectives/kinnaur-highway.jpg",
+    alt: "The old NH-22 highway cut into the cliffs above a river gorge in Himachal Pradesh",
+    position: "60% 50%",
+    credit: { author: "Chandan Parihar", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/RZD6Ko9ZWCo" },
+  },
+  // Homepage hero slideshow: the three research areas in the Himalayan
+  // region and the Northeast. Change the order or the photos in
+  // HERO_SLIDES in app/page.js.
+  heroTechnology: {
+    src: "/images/hero/hanle-telescopes.jpg",
+    alt: "",
+    position: "50% 70%",
+    footroom: 88, // lifts the photo (px) so the telescopes clear the lines at the foot of the hero
+    credit: { author: "Indiajoe", licence: "CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:IAO-Hanle-high_energy_gamma_ray_telescope-UnderRainbow.jpg" },
+  },
+  heroEnergy: {
+    src: "/images/hero/dikchu-hydro.jpg",
+    alt: "",
+    position: "50% 55%",
+    credit: { author: "A. J. T. Johnsingh, WWF-India and NCF", licence: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Hydel_project_on_Dikchu,_a_tributary_of_Teesta_AJTJ_DSCN7049.jpg" },
+  },
+  heroManufacturing: {
+    src: "/images/hero/temi-tea-garden.jpg",
+    alt: "",
+    position: "50% 60%",
+    credit: { author: "Vikramjit Kakati", licence: "CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Temi_tea_garden.jpg" },
   },
 
   // Publications (Unsplash)
@@ -63,6 +93,11 @@ export const images = {
     alt: "The Indus river winding through a mountain valley",
     credit: { author: "Shreya Kollipara", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/SN6aD7sqzD4" },
   },
+  pubManufacturing: {
+    src: "/images/areas/work.jpg",
+    alt: "Workers at their stations on a garment factory floor",
+    credit: { author: "EqualStock", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/Mv4gduCPx5Q" },
+  },
   metalwork: {
     src: "/images/areas/metalwork.webp",
     alt: "Workers operating a large industrial machine together",
@@ -74,11 +109,6 @@ export const images = {
     src: "/images/areas/ai.jpg",
     alt: "An aisle between rows of server racks in a data centre",
     credit: { author: "İsmail Enes Ayhan", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/lVZjvw-u9V8" },
-  },
-  areaEnergy: {
-    src: "/video/sectors.jpg",
-    alt: "Rows of solar panels across a green field, seen from above",
-    credit: { author: "Andreas Gücklhorn", licence: "Unsplash License", source: "Unsplash", href: "https://unsplash.com/photos/Ilpf2eUPpUE" },
   },
 
   // People. CEG's own photos, so no credit line.
@@ -122,11 +152,8 @@ export const images = {
     position: "50% 12%",
   },
   shivaniBadgaiyanTiwari: {
-    src: "/images/people/shivani-badgaiyan-tiwari.jpg",
+    src: "/images/people/shivani-tiwari.jpg", // already cropped to a head-and-shoulders square
     alt: "Portrait of Shivani Badgaiyan Tiwari",
-    position: "50% 62%",
-    zoom: 1.5,
-    zoomOrigin: "54% 30%",
   },
   kunalRaj: {
     src: "/images/people/kunal-raj.jpg",

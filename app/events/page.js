@@ -1,7 +1,7 @@
 import EventFeature from "@/components/EventFeature";
 import PageHeader from "@/components/PageHeader";
 import EventList from "@/components/EventList";
-import { getPastEvents, getSite, getUpcomingEvents } from "@/lib/content";
+import { getPastEvents, getUpcomingEvents } from "@/lib/content";
 
 export const metadata = {
   title: "Events",
@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 export default async function EventsPage() {
-  const [upcoming, past, site] = await Promise.all([getUpcomingEvents(), getPastEvents(), getSite()]);
+  const [upcoming, past] = await Promise.all([getUpcomingEvents(), getPastEvents()]);
 
   return (
     <>
@@ -22,7 +22,7 @@ export default async function EventsPage() {
           </div>
           <div>
             {upcoming.map((event) => (
-              <EventFeature key={event.slug} event={event} email={site.contact.email} />
+              <EventFeature key={event.slug} event={event} />
             ))}
             {!upcoming.length && <p className="empty">No upcoming events are listed at the moment.</p>}
           </div>

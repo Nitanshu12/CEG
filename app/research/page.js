@@ -16,17 +16,16 @@ export default async function ResearchPage() {
 
       <section className="section section--tight">
         <div className="container">
-          <div className="research-intro prose">
+          <div className="split-head research-intro">
             <h2>{about.focusAreas.title}</h2>
             <p>{about.focusAreas.text}</p>
           </div>
-          {areas.map((area, index) => (
-            <article className="area-card" key={area.slug}>
-              <span className="area-card__index" aria-hidden="true">0{index + 1}</span>
+          {areas.map((area) => (
+            <article className="split-head area-card" key={area.slug}>
+              <h2>
+                <Link href={`/research/${area.slug}`}>{area.title}</Link>
+              </h2>
               <div>
-                <h2>
-                  <Link href={`/research/${area.slug}`}>{area.title}</Link>
-                </h2>
                 <p>{area.summary}</p>
                 <Link className="link" href={`/research/${area.slug}`} aria-label={`Explore ${area.title}`}>
                   Explore this area
