@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
-import { getPeople, getPerson, getResearchAreas } from "@/lib/content";
+import { getPeople, getPerson } from "@/lib/content";
 
 export async function generateStaticParams() {
   const people = await getPeople();
@@ -21,8 +20,6 @@ export default async function PersonPage({ params }) {
   const person = await getPerson(slug);
   if (!person) notFound();
 
-  const areas = (await getResearchAreas()).filter((area) => person.areas.includes(area.slug));
-
   return (
     <>
       <PageHeader title={person.name} trail={[{ label: "People", href: "/people" }]}>
@@ -34,17 +31,6 @@ export default async function PersonPage({ params }) {
             <div className="prose">
               <p>{person.bio}</p>
             </div>
-            {areas.length > 0 && (
-              <ul className="chips" style={{ marginTop: "var(--space-xl)" }} aria-label="Research areas">
-                {areas.map((area) => (
-                  <li key={area.slug}>
-                    <Link className="chip" href={`/research/${area.slug}`}>
-                      {area.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
         </div>
       </section>
